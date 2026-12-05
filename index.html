@@ -3,8 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>极简效率工坊 · 林深独立全栈与 AI 自动化工作室</title>
-  <meta name="description" content="专注纯本地隐私安全效率工具与企业 AI 自动化交付：票汇 Pro 电子发票报销台、CrystalCraft 3D 水晶外贸报价台、红薯卡 3:4 知识卡片生成器、5 合 1 外贸 n8n 工作流开源套件。" />
+  <title>极简效率工坊 · 林深独立全栈与 AI 自动化工作室 | 纯本地效率工具矩阵</title>
+  <meta name="description" content="专注纯本地隐私安全效率工具与企业 AI 自动化交付：票汇 Pro 电子发票报销与A4打印台、红薯卡 3:4 知识卡片生成器、CrystalCraft 3D 水晶外贸报价台、5 合 1 外贸 n8n 工作流开源套件。" />
+  <meta name="keywords" content="极简效率工坊,票汇Pro,红薯卡CardCraft,纯本地电子发票工具,Markdown转小红书卡片,Three.js 3D定制器,n8n外贸AI工作流,独立全栈定制" />
+  <link rel="canonical" href="https://zidliu11-ops.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="极简效率工坊" />
+  <meta property="og:title" content="极简效率工坊 · 纯本地效率工具矩阵与企业 AI 自动化工作室" />
+  <meta property="og:description" content="免登录无水印纯本地工具矩阵（票汇 Pro 电子发票汇总/A4打印 + 红薯卡 1080×1440 知识卡片 + 3D 光学水晶定制报价台 + 开源 n8n 套件）。" />
+  <meta property="og:url" content="https://zidliu11-ops.github.io/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/zidliu11-ops/export-ai-n8n-workflows/main/wechat-tip-qr.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="极简效率工坊 · 纯本地效率工具矩阵与企业 AI 自动化工作室" />
+  <meta name="twitter:description" content="票汇 Pro 电子发票报销台、红薯卡 3:4 知识卡片生成器、CrystalCraft 3D 报价台与 n8n 外贸工作流开源套件。" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "极简效率工坊 · 林深独立全栈工作室",
+      "url": "https://zidliu11-ops.github.io/",
+      "inLanguage": "zh-CN",
+      "description": "专注纯本地隐私安全效率工具与企业 AI 自动化交付：票汇 Pro、红薯卡 CardCraft、CrystalCraft 3D 报价台与开源 n8n 工作流套件。",
+      "publisher": {
+        "@type": "Organization",
+        "name": "极简效率工坊",
+        "email": "mailto:zid.liu11@gmail.com",
+        "url": "https://zidliu11-ops.github.io/",
+        "sameAs": [
+          "https://github.com/zidliu11-ops"
+        ]
+      }
+    }
+  </script>
   <style>
     :root {
       --bg: #F7F7F5;
@@ -130,7 +160,13 @@
     .pill-dark {
       font-family: var(--font-mono); font-size: 12.5px; padding: 6px 12px; border-radius: 8px;
       background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); color: #fff;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
+    a.pill-dark:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.35); }
+    .pill-dark.pill-accent { background: #2563EB; border-color: #3B82F6; font-family: var(--font-sans); font-weight: 600; }
+    .pill-dark.pill-accent:hover { background: #1D4ED8; }
+    .pill-dark.pill-warm { background: rgba(217,119,6,0.24); border-color: rgba(251,191,36,0.5); font-family: var(--font-sans); font-weight: 600; }
+    .pill-dark.pill-warm:hover { background: rgba(217,119,6,0.38); }
     .qr-box {
       background: #fff; color: #0F172A; padding: 10px; border-radius: 12px; text-align: center; flex-shrink: 0;
     }
@@ -191,11 +227,11 @@
         <article class="prod-card">
           <div>
             <div class="prod-top"><span class="prod-tag">职场财务刚需 · Local-First</span><span style="font-size:12px;color:#64748B;">免费 + ¥9.9 Pro</span></div>
-            <h3>票汇 Pro — 纯本地电子发票批量汇总与 A4 双拼台</h3>
-            <p>解决年底/月底报销痛点：内置 PDF.js 与本地中文 CMap 字库，零字节上传服务器。</p>
+            <h3>票汇 Pro — 纯本地电子发票批量汇总、重命名与 A4 双拼台</h3>
+            <p>解决 2026 年底/月底报销痛点：内置 PDF.js、OFD/XML 税号解析与图片收据拼版，零字节上传服务器。</p>
             <ul class="prod-bullets">
-              <li>支持数电普票/专票、增值税电子票、铁路电子客票、滴滴发票</li>
-              <li>毫秒级发票号查重标红拦截，一键导出财务三表 Excel 与 A4 双拼/四拼裁剪 PDF</li>
+              <li>支持数电普票/专票（PDF·OFD·XML）、增值税电子票、铁路客票、图片收据（JPG/PNG）</li>
+              <li>毫秒级查重标红拦截，一键导出财务三表 Excel、A4 双拼/四拼裁剪 PDF 与规范重命名打包 ZIP</li>
             </ul>
           </div>
           <div class="prod-actions">
@@ -308,14 +344,15 @@
         <h2>有定制需求，或想支持我们持续维护免费工具？</h2>
         <p>欢迎发邮件简述您的业务场景，我会在 12 小时内给出可落地架构与透明报价。如果免费工具帮您省下了宝贵时间，也欢迎扫码微信赞赏支持（赞赏满 ¥9.9 邮件附截图即赠《票汇 Pro》+《红薯卡》通用永久 Pro 激活码）。</p>
         <div class="contact-meta">
-          <span class="pill-dark">邮箱：zid.liu11@gmail.com</span>
-          <span class="pill-dark">GitHub：@zidliu11-ops</span>
-          <a class="pill-dark" href="https://mbd.pub/o/author-bW6TlGpnZQ==/work" target="_blank" rel="noopener">面包多主页：极简效率工坊 ↗</a>
+          <a class="pill-dark pill-accent" href="https://zidliu11-ops.github.io/piaohui/" target="_blank" rel="noopener">🧾 立即打开 票汇 Pro ↗</a>
+          <a class="pill-dark pill-warm" href="#qr-support">☕ 微信赞赏支持（扫码即达）</a>
+          <a class="pill-dark" href="mailto:zid.liu11@gmail.com">邮箱：zid.liu11@gmail.com</a>
+          <a class="pill-dark" href="https://github.com/zidliu11-ops" target="_blank" rel="noopener">GitHub：@zidliu11-ops ↗</a>
         </div>
       </div>
-      <div class="qr-box">
+      <div id="qr-support" class="qr-box">
         <img src="https://raw.githubusercontent.com/zidliu11-ops/export-ai-n8n-workflows/main/wechat-tip-qr.jpg" alt="微信赞赏码" />
-        <span>微信赞赏支持更新</span>
+        <span>微信扫码赞赏支持更新</span>
       </div>
     </section>
   </main>
