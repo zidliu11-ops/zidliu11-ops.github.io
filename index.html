@@ -12,9 +12,9 @@
   <meta property="og:title" content="极简效率工坊 · 纯本地效率工具矩阵与企业 AI 自动化工作室" />
   <meta property="og:description" content="免登录无水印纯本地工具矩阵（票汇 Pro 电子发票汇总/A4打印 + 红薯卡 1080×1440 知识卡片 + 3D 光学水晶定制报价台 + 开源 n8n 套件）。" />
   <meta property="og:url" content="https://zidliu11-ops.github.io/" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/zidliu11-ops/export-ai-n8n-workflows/main/wechat-tip-qr.jpg" />
+  <meta property="og:image" content="https://zidliu11-ops.github.io/wechat-tip-qr.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="极简效率工坊 · 纯本地效率工具矩阵与企业 AI 自动化工作室" />
+  <meta name="twitter:title" content="极简效率工坊 · 纯本地效率工具与企业 AI 自动化工作室" />
   <meta name="twitter:description" content="票汇 Pro 电子发票报销台、红薯卡 3:4 知识卡片生成器、CrystalCraft 3D 报价台与 n8n 外贸工作流开源套件。" />
   <script type="application/ld+json">
     {
@@ -173,8 +173,38 @@
     .qr-box img { width: 112px; height: 112px; border-radius: 8px; object-fit: cover; display: block; }
     .qr-box span { display: block; font-size: 11px; font-weight: 700; margin-top: 5px; }
 
+    .prod-tag.slate { background: #F1F5F9; color: #334155; }
+    .micro-banner {
+      background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 14px; padding: 18px 22px; margin-bottom: 18px;
+    }
+    .micro-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .micro-head h3 { margin: 0; font-size: 16px; color: #78350F; }
+    .micro-head span { font-size: 12.5px; color: #92400E; font-weight: 600; }
+    .micro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .micro-item {
+      background: #FFFFFF; border: 1px solid #FCD34D; border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .micro-price { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #B45309; }
+    .micro-item strong { font-size: 14px; color: var(--ink-1); }
+    .micro-item p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+    .upcoming-strip {
+      margin-top: 18px; background: #FAFBFD; border: 1px dashed #CBD5E1; border-radius: 14px; padding: 18px 22px;
+    }
+    .upcoming-strip h3 { margin: 0 0 10px; font-size: 15px; color: var(--ink-1); }
+    .upcoming-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .upcoming-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .upcoming-badge {
+      display: inline-block; width: fit-content; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E;
+    }
+    .upcoming-item strong { font-size: 13.5px; color: var(--ink-1); }
+    .upcoming-item p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
     @media (max-width: 860px) {
-      .hero, .prod-grid, .svc-grid { grid-template-columns: 1fr; }
+      .hero, .prod-grid, .svc-grid, .micro-grid, .upcoming-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: 29px; }
     }
   </style>
@@ -195,23 +225,23 @@
   <main id="top" class="wrap">
     <section class="hero">
       <div>
-        <span class="eyebrow">● 承接短平快企业定制与 AI 工作流落地 · 支持先看可运行原型</span>
+        <span class="eyebrow">● MIT 开源可审计 · Network = 0 纯本地架构 · 先看可运行原型再合作</span>
         <h1>打造零上传高颜值效率工具，<br/>也为企业交付可落地的 AI 自动化系统</h1>
-        <p>专注 <strong>Local-First 纯本地前端工具</strong>、<strong>Three.js 3D 产品在线定制器</strong> 与 <strong>n8n / Dify / Python 企业级自动化工作流</strong>。拒绝空谈方案——每个项目均可直接点击在线 Demo 验证交付质感。</p>
+        <p>专注 <strong>Local-First 纯本地前端工具</strong>、<strong>Three.js 3D 产品在线定制器</strong> 与 <strong>n8n / Dify / Python 企业级自动化工作流</strong>。全部开源可查源码（MIT License）——每个项目均可直接点击在线 Demo 验证交付质感。</p>
         <div class="hero-cta">
-          <a href="#products" class="btn btn-dark">体验全部 4 款在线作品</a>
-          <a href="#services" class="btn btn-outline">查看 B 端定制与透明报价</a>
+          <a href="#products" class="btn btn-dark">体验全部 5 款在线作品</a>
+          <a href="#services" class="btn btn-outline">查看 ¥50–¥299 极速微单与 B 端报价</a>
         </div>
       </div>
       <div class="hero-card">
-        <div style="font-size:13px;font-weight:700;color:#475569;">核心工程交付能力</div>
+        <div style="font-size:13px;font-weight:700;color:#475569;">核心工程交付与开源信任保障</div>
         <div class="stat-row">
-          <div class="stat-box"><strong>100%</strong><span>纯本地隐私安全架构</span></div>
-          <div class="stat-box"><strong>3–7 天</strong><span>首期可上线 PoC 原型</span></div>
-          <div class="stat-box"><strong>4 款</strong><span>公网可点开实测作品</span></div>
+          <div class="stat-box"><strong>Network = 0</strong><span>离线工具零上传 · MIT 可审计</span></div>
+          <div class="stat-box"><strong>24–48h</strong><span>极速微单脚本 / Demo 交付</span></div>
+          <div class="stat-box"><strong>5 款</strong><span>公网可点开实测在线作品</span></div>
           <div class="stat-box"><strong>全栈</strong><span>Python / TS / Three / n8n</span></div>
         </div>
-        <div style="font-size:12.5px;color:#64748B;">交付物包含完整源代码、可导入工作流 JSON、部署文档与业务团队使用培训。</div>
+        <div style="font-size:12.5px;color:#64748B;">所有仓库均附 MIT 协议与可读源代码；商业定制交付完整源码、工作流 JSON 与部署文档。</div>
       </div>
     </section>
 
@@ -286,14 +316,75 @@
             <a class="prod-link" href="https://github.com/zidliu11-ops/export-ai-n8n-workflows" target="_blank" rel="noopener">下载全部 5 套 JSON ↗</a>
           </div>
         </article>
+
+        <article class="prod-card" style="grid-column: 1 / -1;">
+          <div>
+            <div class="prod-top"><span class="prod-tag slate">工业数字孪生 · Three.js PBR</span><span style="font-size:12px;color:#64748B;">MIT 开源在线演示</span></div>
+            <h3>TwinCraft 3D — 工业设备 3D 爆炸拆装演示、工况物理预测与 WebM 视频录制台</h3>
+            <p>基于 Three.js PBR 构建的 ISW-200 工业离心泵数字孪生演示台，可直接用于机械/泵阀/设备制造厂官网交互展示与培训。</p>
+            <ul class="prod-bullets">
+              <li>8 大可交互工业部件 0–100% 轴向爆炸拆解 + 点击零件查看材质、公差与拆装 SOP 档案</li>
+              <li>驱动转速/管网负载实时物理工况预测与超温告警，支持浏览器原生一键录制 6 秒 .webm 拆装演示视频</li>
+            </ul>
+          </div>
+          <div class="prod-actions">
+            <a class="prod-link" href="https://zidliu11-ops.github.io/twincraft-3d/" target="_blank" rel="noopener">体验 3D 工业拆装台 ↗</a>
+            <a class="prod-link muted" href="https://github.com/zidliu11-ops/twincraft-3d" target="_blank" rel="noopener">GitHub MIT 仓库</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="upcoming-strip">
+        <h3>🧪 即将上线（本期研发交付中的免费开源工具与套件）</h3>
+        <div class="upcoming-grid">
+          <div class="upcoming-item">
+            <span class="upcoming-badge">即将上线 · 研发中</span>
+            <strong>report-autofill — 多部门模板报告纯本地填表器</strong>
+            <p>专为企业受限内网（仅浏览器 / VSCode）打造的纯单文件离线 HTML：支持 <code>{{字段}}</code> 模板、CSV/JSON 批量渲染与 Markdown/PDF 导出（预计部署至 <code>/report-autofill/</code>）。</p>
+          </div>
+          <div class="upcoming-item">
+            <span class="upcoming-badge">即将上线 · 研发中</span>
+            <strong>bonus2026 — 2026 年终奖计税与 N+1 赔偿对比卡</strong>
+            <p>支持年终奖单独计税 vs 合并计税 6 大跳档盲区红警、N+1/2N 与未休年假精算，并一键生成 1080×1440 脱敏账单图（预计部署至 <code>/bonus2026/</code>）。</p>
+          </div>
+          <div class="upcoming-item">
+            <span class="upcoming-badge">即将上线 · 研发中</span>
+            <strong>china-ops-skills — 国产办公 Agent Skills + 5 合 1 n8n 套件</strong>
+            <p>包含 2 个已测 MIT 开源 Agent Skill（电子发票解析 + 飞书/钉钉 Webhook 通知）与 5 套已验证 n8n 工作流（<code>zidongliu11-web/china-ops-skills</code>）。</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="services" class="sec">
       <div class="sec-head">
         <div>
-          <h2>企业定制与技术合作（透明按阶段结算）</h2>
-          <p>支持 30% 定金开工 → 可运行演示验收 → 结清尾款交付全部源码与部署文档</p>
+          <h2>明码实价服务菜单（¥50 极速微单 · B 端阶段交付）</h2>
+          <p>小微需求 24h 内先出可运行脚本/原型再付款；企业项目支持 30% 定金开工 → 演示验收 → 交付源码</p>
+        </div>
+      </div>
+
+      <div class="micro-banner">
+        <div class="micro-head">
+          <h3>⚡ ¥50 / ¥99 / ¥299 极速微单明码菜单（24–48h 极速交付）</h3>
+          <span>加急微单直接发需求至 zid.liu11@gmail.com 或扫码微信赞赏备注</span>
+        </div>
+        <div class="micro-grid">
+          <div class="micro-item">
+            <span class="micro-price">¥50</span>
+            <strong>极速诊断与小脚本</strong>
+            <p>Python/JS 单文件清洗脚本、CSV/Excel 格式批处理、正则/PDF 文本提取或单页 HTML 小工具微调（24h 交付）。</p>
+          </div>
+          <div class="micro-item">
+            <span class="micro-price">¥99</span>
+            <strong>24h 定制 Skill / 纯本地单页工具</strong>
+            <p>飞书 / 钉钉 Webhook 自动推送机器人、电子发票/报表解析脚本，或一个面向具体业务的 Agent Skill（含 MIT 源码）。</p>
+          </div>
+          <div class="micro-item">
+            <span class="micro-price">¥299</span>
+            <strong>轻量全栈 Demo / 部门模板工具</strong>
+            <p>多部门可交互纯本地 HTML 填表工具、自托管 n8n 业务流部署调试，或 3D / Canvas 可点击业务原型（48h 交付）。</p>
+          </div>
         </div>
       </div>
 
@@ -351,7 +442,7 @@
         </div>
       </div>
       <div id="qr-support" class="qr-box">
-        <img src="https://raw.githubusercontent.com/zidliu11-ops/export-ai-n8n-workflows/main/wechat-tip-qr.jpg" alt="微信赞赏码" />
+        <img src="https://zidliu11-ops.github.io/wechat-tip-qr.jpg" alt="微信赞赏码" />
         <span>微信扫码赞赏支持更新</span>
       </div>
     </section>
