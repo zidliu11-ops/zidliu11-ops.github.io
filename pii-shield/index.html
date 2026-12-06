@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>脱敏盾 PII Shield · 纯本地 AI 对话与文档一键脱敏还原工具（无限次免费 · Network=0）</title>
+  <meta name="description" content="100% 纯浏览器本地运行（Network=0），专为 DeepSeek / ChatGPT / Claude 对话与办公文档打造的一键隐私脱敏与还原工作台。内置中国大陆身份证 ISO 7064 校验、银行卡 Luhn 校验、手机号、统一社会信用代码、邮箱、IPv4、API 密钥及自定义敏感词，同实体确定性映射，AI 回复一键还原，无限次免费且支持单文件离线下载。" />
+  <meta name="keywords" content="脱敏盾,PII Shield,AI对话脱敏,DeepSeek隐私保护,文本脱敏还原,身份证脱敏,手机号打码,银行卡Luhn校验,纯本地脱敏工具,离线单文件HTML" />
+  <link rel="canonical" href="https://zidliu11-ops.github.io/pii-shield/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="极简效率工坊" />
+  <meta property="og:title" content="脱敏盾 PII Shield · 纯本地 AI 对话与文档一键脱敏 / 还原工作台" />
+  <meta property="og:description" content="告别 30 次试用上限！零上传、无限次免费、支持身份证/银行卡校验与 AI 回复一键精准还原的纯本地隐私脱敏工作台。" />
+  <meta property="og:url" content="https://zidliu11-ops.github.io/pii-shield/" />
+  <meta property="og:image" content="https://zidliu11-ops.github.io/wechat-tip-qr.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="脱敏盾 PII Shield · 纯本地 AI 对话与文档一键脱敏还原工具" />
+  <meta name="twitter:description" content="100% 纯本地运行（Network=0），身份证 ISO 7064 + 银行卡 Luhn + 手机号 + 税号 + API Key + 自定义敏感词双向脱敏还原，无限次免费。" />
+  <meta name="twitter:image" content="https://zidliu11-ops.github.io/wechat-tip-qr.jpg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "脱敏盾 PII Shield",
+      "alternateName": "PII Shield 纯本地 AI 对话与文档脱敏还原工作台",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web, macOS, Windows, Linux (Offline Single-File HTML)",
+      "inLanguage": "zh-CN",
+      "url": "https://zidliu11-ops.github.io/pii-shield/",
+      "image": "https://zidliu11-ops.github.io/wechat-tip-qr.jpg",
+      "description": "100% 纯本地离线运行（Network=0）的 AI 对话与中文办公文档双向脱敏还原工具，内置身份证 ISO 7064 校验、银行卡 Luhn 校验、手机号、税号、邮箱、IPv4、API 密钥及自定义黑白名单，无限次免费。",
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "极简效率工坊 · 林深独立全栈工作室",
+        "url": "https://zidliu11-ops.github.io/",
+        "email": "mailto:zid.liu11@gmail.com"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #F5F7FB;
+      --surface: #FFFFFF;
+      --subtle: #F1F5F9;
+      --ink-1: #0F172A;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --brand: #1D4ED8;
+      --brand-hover: #1E40AF;
+      --brand-soft: #EFF6FF;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --rose: #BE123C;
+      --rose-soft: #FFF1F2;
+      --violet: #6D28D9;
+      --violet-soft: #F5F3FF;
+      --cyan: #0E7490;
+      --cyan-soft: #ECFEFF;
+      --orange: #C2410C;
+      --orange-soft: #FFF7ED;
+      --slate-chip: #334155;
+      --slate-chip-bg: #F1F5F9;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10);
+      --z-sticky: 30;
+      --z-modal: 60;
+      --z-toast: 80;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: var(--z-sticky);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1440px; margin: 0 auto; padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%);
+      color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 15px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .brand-sub { font-size: 12px; color: var(--ink-3); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--ink-2);
+    }
+    .badge-ok { background: var(--emerald-soft); border-color: #A7F3D0; color: var(--emerald); }
+    .badge-brand { background: var(--brand-soft); border-color: #BFDBFE; color: var(--brand); }
+    .badge-warn { background: var(--amber-soft); border-color: #FDE68A; color: var(--amber); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--radius-sm); font: inherit; font-size: 13px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+    .btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn-primary { background: var(--brand); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-emerald:hover { background: var(--emerald-hover); }
+    .btn-dark { background: var(--ink-1); color: #FFFFFF; }
+    .btn-dark:hover { background: #1E293B; }
+    .btn-outline { background: var(--surface); color: var(--ink-1); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--subtle); }
+    .btn-ghost { background: transparent; color: var(--ink-2); }
+    .btn-ghost:hover { background: var(--subtle); color: var(--ink-1); }
+
+    /* Container */
+    .page-wrap { max-width: 1440px; margin: 0 auto; padding: 14px 20px 44px; }
+
+    /* Step Strip & KPI Row */
+    .step-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .step-tabs {
+      display: inline-flex; gap: 6px; background: var(--surface); padding: 5px;
+      border-radius: 11px; border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+    .step-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 15px; border: none; border-radius: 8px; background: transparent;
+      font: inherit; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .step-tab:hover { background: var(--subtle); color: var(--ink-1); }
+    .step-tab.active { background: var(--brand); color: #FFFFFF; }
+    .step-tab.active-restore { background: var(--emerald); color: #FFFFFF; }
+    .step-num {
+      display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 999px;
+      font-size: 11px; font-family: var(--font-mono); background: rgba(15, 23, 42, 0.08);
+    }
+    .step-tab.active .step-num,
+    .step-tab.active-restore .step-num { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+
+    .demo-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Metrics Strip */
+    .metrics-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(140px, 1fr)) 2fr;
+      gap: 10px; margin-bottom: 14px;
+    }
+    @media (max-width: 1120px) {
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .metric-cats { grid-column: 1 / -1; }
+    }
+    .metric-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; box-shadow: var(--shadow-sm);
+    }
+    .metric-label { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+    .metric-val {
+      font-size: 20px; font-weight: 800; font-family: var(--font-mono);
+      margin-top: 2px; color: var(--ink-1); line-height: 1.2;
+    }
+    .metric-val.ok { color: var(--emerald); }
+    .metric-val.brand { color: var(--brand); }
+    .metric-sub { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+    .metric-cats {
+      display: flex; flex-wrap: wrap; align-content: center; gap: 6px;
+    }
+    .cat-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--ink-3);
+      font-family: var(--font-mono);
+    }
+    .cat-pill.hit { border-color: currentColor; }
+    .cat-pill[data-type="idcard"].hit { background: var(--rose-soft); color: var(--rose); border-color: #FECDD3; }
+    .cat-pill[data-type="phone"].hit { background: var(--brand-soft); color: var(--brand); border-color: #BFDBFE; }
+    .cat-pill[data-type="bankcard"].hit { background: var(--amber-soft); color: var(--amber); border-color: #FDE68A; }
+    .cat-pill[data-type="taxid"].hit { background: var(--orange-soft); color: var(--orange); border-color: #FED7AA; }
+    .cat-pill[data-type="email"].hit { background: var(--cyan-soft); color: var(--cyan); border-color: #A5F3FC; }
+    .cat-pill[data-type="ipv4"].hit { background: var(--slate-chip-bg); color: var(--slate-chip); border-color: #CBD5E1; }
+    .cat-pill[data-type="secret"].hit { background: #FEF2F2; color: #991B1B; border-color: #FCA5A5; }
+    .cat-pill[data-type="custom"].hit { background: var(--violet-soft); color: var(--violet); border-color: #DDD6FE; }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid; grid-template-columns: minmax(400px, 1fr) minmax(420px, 1.08fr);
+      gap: 16px; align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .panel + .panel { margin-top: 14px; }
+    .panel-head {
+      padding: 11px 16px; border-bottom: 1px solid var(--border); background: #FAFCFF;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .panel-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .panel-body { padding: 14px 16px; }
+
+    /* Rule Toggles Grid */
+    .rules-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    @media (max-width: 560px) { .rules-grid { grid-template-columns: 1fr; } }
+    .rule-toggle {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: #FFFFFF; cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .rule-toggle:hover { border-color: var(--brand); background: #FAFCFF; }
+    .rule-toggle input[type="checkbox"] {
+      margin-top: 2px; accent-color: var(--brand); width: 15px; height: 15px; flex-shrink: 0;
+    }
+    .rule-name { font-size: 12.5px; font-weight: 700; color: var(--ink-1); display: block; }
+    .rule-desc { font-size: 11px; color: var(--ink-3); display: block; }
+
+    /* Custom & Whitelist Split */
+    .custom-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .custom-split { grid-template-columns: 1fr; } }
+    .field-label {
+      font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .field-hint { font-weight: 500; font-size: 11px; color: var(--ink-3); }
+    textarea, input[type="text"] {
+      width: 100%; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      padding: 10px 12px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55;
+      color: var(--ink-1); background: #FFFFFF; resize: vertical;
+    }
+    textarea:focus, input[type="text"]:focus {
+      outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Dropzone (Drag & Drop ONLY — Zero file-picker inputs) */
+    .dropzone {
+      border: 1.5px dashed var(--border-strong); border-radius: 10px;
+      padding: 11px 14px; background: #FAFBFD; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      transition: all 0.14s ease;
+    }
+    .dropzone.dragover {
+      border-color: var(--brand); background: var(--brand-soft);
+      box-shadow: inset 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+    .dropzone-text { font-size: 12.5px; color: var(--ink-2); }
+    .dropzone-text strong { color: var(--ink-1); }
+    .file-queue {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .file-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-2);
+      cursor: pointer;
+    }
+    .file-chip.active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+    .file-chip .x-del { opacity: 0.75; margin-left: 2px; font-weight: 800; }
+
+    /* Output Highlight Diff Box */
+    .view-switch {
+      display: inline-flex; gap: 3px; background: var(--subtle); padding: 3px;
+      border-radius: 8px; border: 1px solid var(--border);
+    }
+    .view-btn {
+      padding: 4px 10px; border: none; border-radius: 6px; background: transparent;
+      font: inherit; font-size: 12px; font-weight: 600; color: var(--ink-2); cursor: pointer;
+    }
+    .view-btn.active { background: var(--surface); color: var(--ink-1); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+
+    .diff-surface {
+      min-height: 290px; max-height: 460px; overflow-y: auto;
+      padding: 13px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: #FAFBFD; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7;
+      white-space: pre-wrap; word-break: break-word; color: var(--ink-1);
+    }
+    .empty-state {
+      color: var(--ink-3); font-family: var(--font-sans); text-align: center;
+      padding: 48px 18px;
+    }
+    .empty-state strong { display: block; font-size: 14px; color: var(--ink-2); margin-bottom: 6px; }
+
+    /* Highlighted Token Pills */
+    .tok {
+      display: inline; padding: 1px 6px; border-radius: 5px; font-weight: 700;
+      border: 1px solid transparent; cursor: help;
+    }
+    .tok-idcard { background: var(--rose-soft); color: var(--rose); border-color: #FECDD3; }
+    .tok-phone { background: var(--brand-soft); color: var(--brand); border-color: #BFDBFE; }
+    .tok-bankcard { background: var(--amber-soft); color: var(--amber); border-color: #FDE68A; }
+    .tok-taxid { background: var(--orange-soft); color: var(--orange); border-color: #FED7AA; }
+    .tok-email { background: var(--cyan-soft); color: var(--cyan); border-color: #A5F3FC; }
+    .tok-ipv4 { background: var(--slate-chip-bg); color: var(--slate-chip); border-color: #CBD5E1; }
+    .tok-secret { background: #FEF2F2; color: #991B1B; border-color: #FCA5A5; }
+    .tok-custom { background: var(--violet-soft); color: var(--violet); border-color: #DDD6FE; }
+    .tok-restored { background: var(--emerald-soft); color: #065F46; border-color: #6EE7B7; }
+
+    .action-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-top: 12px;
+    }
+    .action-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Alert Callout */
+    .callout {
+      padding: 10px 13px; border-radius: var(--radius-sm); font-size: 12.5px;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--ink-2);
+      margin-top: 10px;
+    }
+    .callout-warn { background: var(--amber-soft); border-color: #FDE68A; color: #78350F; }
+    .callout-ok { background: var(--emerald-soft); border-color: #A7F3D0; color: #065F46; }
+
+    /* Non-blocking Post-Copy / Post-Restore Coffee Tip Card */
+    .coffee-card {
+      margin-top: 12px; background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 10px;
+      padding: 13px 15px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
+    }
+    .coffee-copy { flex: 1; min-width: 220px; }
+    .coffee-copy strong { display: block; font-size: 13.5px; color: #78350F; margin-bottom: 3px; }
+    .coffee-copy p { margin: 0; font-size: 12.5px; color: #92400E; }
+    .coffee-qr {
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .coffee-qr img {
+      width: 78px; height: 78px; border-radius: 8px; border: 1px solid #FDE68A;
+      background: #FFFFFF; object-fit: cover; display: block;
+    }
+    .coffee-qr-offline {
+      font-size: 11.5px; color: #92400E; background: #FFFFFF; border: 1px dashed #F59E0B;
+      border-radius: 8px; padding: 8px 10px; max-width: 210px;
+    }
+
+    /* Vault Table */
+    .table-wrap {
+      overflow-x: auto; max-height: 280px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      position: sticky; top: 0; background: var(--subtle); font-weight: 700; color: var(--ink-2);
+      z-index: 2;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Enterprise / Team Extensions */
+    .ext-section { margin-top: 20px; }
+    .ext-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .ext-grid { grid-template-columns: 1fr; } }
+    .ext-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 12px;
+    }
+    .ext-card.unlocked { border-color: #6EE7B7; background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%); }
+    .ext-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .ext-price { font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: var(--ink-1); }
+    .ext-price span { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+    .ext-card h3 { margin: 4px 0 6px; font-size: 16px; }
+    .ext-card p { margin: 0; font-size: 13px; color: var(--ink-2); }
+    .ext-list { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); }
+    .ext-list li { margin-bottom: 4px; }
+    .key-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .key-row input { flex: 1; padding: 7px 10px; font-size: 12px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: var(--z-modal);
+      background: rgba(15, 23, 42, 0.54); backdrop-filter: blur(3px);
+      display: grid; place-items: center; padding: 18px;
+    }
+    .modal-card {
+      width: 100%; max-width: 520px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 13px 16px; border-bottom: 1px solid var(--border); background: #FAFCFF;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-weight: 700; font-size: 14.5px;
+    }
+    .modal-body { padding: 16px; font-size: 13px; color: var(--ink-2); }
+    .modal-qr-box {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 14px; background: #FAFBFD; border: 1px solid var(--border); border-radius: 10px;
+      margin: 12px 0; text-align: center;
+    }
+    .modal-qr-box img {
+      width: 176px; height: 176px; border-radius: 10px; object-fit: cover;
+      border: 1px solid var(--border); background: #FFFFFF;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1440px; margin: 18px auto 0; padding: 14px 20px 26px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; font-size: 12px; color: var(--ink-3);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: var(--z-toast);
+      background: var(--ink-1); color: #FFFFFF; padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md);
+      max-width: 380px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">盾</div>
+        <div>
+          <div class="brand-title">
+            <span>脱敏盾 PII Shield</span>
+            <span class="badge badge-ok">● Network = 0 · 纯本地运行</span>
+            <span class="badge badge-brand">无限次免费 · 告别 30 次试用限制</span>
+          </div>
+          <div class="brand-sub">DeepSeek / ChatGPT / Claude 对话与中文办公文档双向脱敏与精准还原工作台（MIT 开源单文件）</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnTopDemo" type="button" class="btn btn-primary btn-sm">⚡ 一键体验演示</button>
+        <button id="btnDownloadOffline" type="button" class="btn btn-outline btn-sm">⬇ 下载单文件离线版 (index.html)</button>
+        <button id="btnOpenTipModal" type="button" class="btn btn-outline btn-sm">☕ 赞赏 / 企业版</button>
+        <a class="btn btn-ghost btn-sm" href="https://zidliu11-ops.github.io/" target="_blank" rel="noopener">← 极简效率工坊</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Step Indicator & Demo Selector -->
+    <div class="step-header">
+      <div class="step-tabs" role="tablist" aria-label="脱敏还原工作流">
+        <button id="tabStep1" type="button" role="tab" aria-selected="true" class="step-tab active">
+          <span class="step-num">1</span>
+          <span>发给 AI 前 · 一键脱敏</span>
+        </button>
+        <button id="tabStep2" type="button" role="tab" aria-selected="false" class="step-tab">
+          <span class="step-num">2</span>
+          <span>AI 回复后 · 一键还原</span>
+        </button>
+        <button id="tabVault" type="button" role="tab" aria-selected="false" class="step-tab">
+          <span class="step-num">词</span>
+          <span>本地映射字典 <span id="tabVaultCount" class="mono">(0)</span></span>
+        </button>
+      </div>
+      <div class="demo-bar">
+        <span style="font-size:12px;color:var(--ink-3);font-weight:600;">内置实景样例：</span>
+        <button id="btnDemoContract" type="button" class="btn btn-outline btn-xs">📄 合同与薪酬样例</button>
+        <button id="btnDemoLog" type="button" class="btn btn-outline btn-xs">🛠 研发日志与密钥样例</button>
+        <button id="btnClearAll" type="button" class="btn btn-ghost btn-xs">清空工作区</button>
+      </div>
+    </div>
+
+    <!-- Live Hit Metrics Strip -->
+    <section class="metrics-strip" aria-label="实时脱敏统计">
+      <div class="metric-card">
+        <div class="metric-label">已拦截敏感项总数</div>
+        <div id="kpiTotalHits" class="metric-val brand tabular">0</div>
+        <div class="metric-sub">所有命中均替换为可逆占位符</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">去重实体（确定性映射）</div>
+        <div id="kpiUniqueCount" class="metric-val tabular">0</div>
+        <div class="metric-sub">同一敏感值始终映射到同一编号</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Step 2 已还原次数</div>
+        <div id="kpiRestoredHits" class="metric-val ok tabular">0</div>
+        <div class="metric-sub">纯内存本地还原，不经第三方</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">脱敏/还原网络请求</div>
+        <div id="kpiNetCount" class="metric-val ok tabular">0 次</div>
+        <div id="kpiNetSub" class="metric-sub">支持断网与 file:// 本地直开</div>
+      </div>
+      <div class="metric-card metric-cats" id="catCountsWrap" aria-label="分类命中统计">
+        <span class="cat-pill" data-type="idcard">身份证 ×0</span>
+        <span class="cat-pill" data-type="phone">手机号 ×0</span>
+        <span class="cat-pill" data-type="bankcard">银行卡 ×0</span>
+        <span class="cat-pill" data-type="taxid">税号 ×0</span>
+        <span class="cat-pill" data-type="email">邮箱 ×0</span>
+        <span class="cat-pill" data-type="ipv4">IP地址 ×0</span>
+        <span class="cat-pill" data-type="secret">密钥 ×0</span>
+        <span class="cat-pill" data-type="custom">自定义 ×0</span>
+      </div>
+    </section>
+
+    <!-- STEP 1 WORKSPACE -->
+    <section id="viewStep1" class="workspace">
+      <!-- Left Column: Rules + Custom Terms + Raw Input -->
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">🔍 检测规则与自定义词库</div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button id="btnSelectAllRules" type="button" class="btn btn-ghost btn-xs">全选</button>
+              <button id="btnToggleRulesPanel" type="button" class="btn btn-outline btn-xs">折叠规则</button>
+            </div>
+          </div>
+          <div id="rulesPanelBody" class="panel-body">
+            <div class="rules-grid">
+              <label class="rule-toggle">
+                <input type="checkbox" data-rule="idcard" checked />
+                <span><span class="rule-name">中国大陆身份证号</span><span class="rule-desc">18 位 · ISO 7064 Mod 11-2 校验</span></span>
+              </label>
+              <label class="rule-toggle">
+                <input type="checkbox" data-rule="phone" checked />
+                <span><span class="rule-name">中国大陆手机号</span><span class="rule-desc">1[3-9] 开头 11 位 · 边界防误伤</span></span>
+              </label>
+              <label class="rule-toggle">
+                <input type="checkbox" data-rule="taxid" checked />
+                <span><span class="rule-name">统一社会信用代码 / 税号</span><span class="rule-desc">18 位 91/92/93 开头企业税号</span></span>
+              </label>
+              <label class="rule-toggle">
+                <input type="checkbox" data-rule="bankcard" checked />
+                <span><span class="rule-name">银行卡号</span><span class="rule-desc">16–19 位 · Luhn 算法校验</span></span>
+              </label>
+              <label class="rule-toggle">
+                <input type="checkbox" data-rule="email" checked />
+                <span><span class="rule-name">电子邮箱 (Email)</span><span class="rule-desc">企业/个人邮箱完整替换</span></span>
+              </label>
+              <label class="rule-toggle">
+                <input type="checkbox" data-rule="ipv4" checked />
+                <span><span class="rule-name">IPv4 内外网地址</span><span class="rule-desc">跳过版本号，精准识别 IP</span></span>
+              </label>
+              <label class="rule-toggle">
+                <input type="checkbox" data-rule="secret" checked />
+                <span><span class="rule-name">API Key / Secret Token</span><span class="rule-desc">sk- / ghp_ / AKIA / LTAI / JWT</span></span>
+              </label>
+              <label class="rule-toggle">
+                <input type="checkbox" data-rule="custom" checked />
+                <span><span class="rule-name">自定义敏感词（黑名单）</span><span class="rule-desc">公司名、人名、项目代号按最长优先</span></span>
+              </label>
+            </div>
+            <div class="custom-split">
+              <div>
+                <div class="field-label">
+                  <span>自定义敏感词（每行 1 个）</span>
+                  <span class="field-hint">强制脱敏为 [自定义_XX]</span>
+                </div>
+                <textarea id="customTermsInput" rows="4" placeholder="例如：&#10;星河科技有限公司&#10;张伟&#10;昆仑三期核心账务系统"></textarea>
+              </div>
+              <div>
+                <div class="field-label">
+                  <span>白名单放行词（每行 1 个）</span>
+                  <span class="field-hint">命中后不脱敏</span>
+                </div>
+                <textarea id="whitelistInput" rows="4" placeholder="例如：&#10;127.0.0.1&#10;demo@example.com&#10;13800138000"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">📥 原文输入（发给 AI 前的敏感内容）</div>
+            <span id="rawCharCount" class="badge tabular">0 字符</span>
+          </div>
+          <div class="panel-body">
+            <div id="fileDropzone" class="dropzone" tabindex="0" aria-label="本地文件拖拽脱敏区">
+              <div class="dropzone-text">
+                <strong>直接拖入本地文件</strong>（支持 <code>.txt</code> / <code>.md</code> / <code>.csv</code> / <code>.json</code> / <code>.log</code>，支持多文件同库一致脱敏，零字节上传）
+              </div>
+              <span class="badge badge-ok">纯浏览器 FileReader</span>
+            </div>
+            <div id="fileQueueBar" class="file-queue hidden"></div>
+            <div class="field-label">
+              <span>或直接粘贴合同、简历、表格、报错日志文本</span>
+              <span class="field-hint">输入即实时脱敏</span>
+            </div>
+            <textarea id="rawInput" rows="12" placeholder="请粘贴包含身份证号、手机号、银行卡、企业税号、邮箱、API Key 或公司/客户姓名的文本，或点击右上角「一键体验演示」..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Masked Result + Actions + Coffee Tip Card -->
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">🛡️ Step 1 脱敏结果（可安全粘贴给 DeepSeek / ChatGPT / Claude）</div>
+            <div class="view-switch">
+              <button id="btnViewDiff" type="button" class="view-btn active">彩色高亮对照</button>
+              <button id="btnViewPlain" type="button" class="view-btn">纯文本输出</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="maskedDiffView" class="diff-surface" aria-live="polite">
+              <div class="empty-state">
+                <strong>尚未输入待脱敏文本</strong>
+                在左侧粘贴文本、拖入本地文件，或点击上方「一键体验演示」查看实时高亮脱敏效果。
+              </div>
+            </div>
+            <textarea id="maskedPlainView" class="hidden" rows="14" readonly placeholder="脱敏后的纯文本将显示在这里..."></textarea>
+
+            <div class="action-bar">
+              <div class="action-group">
+                <button id="btnCopyMasked" type="button" class="btn btn-primary">📋 复制脱敏文本去问 AI</button>
+                <button id="btnExportMaskedFile" type="button" class="btn btn-outline">💾 导出脱敏文件</button>
+                <button id="btnExportVaultQuick" type="button" class="btn btn-outline">🔑 导出映射字典 JSON</button>
+              </div>
+              <button id="btnGoStep2" type="button" class="btn btn-emerald">去 Step 2 还原 AI 回复 →</button>
+            </div>
+
+            <!-- Non-blocking Post-Copy / Post-Restore Coffee Tip Card -->
+            <div id="coffeeTipCard" class="coffee-card hidden" role="region" aria-label="赞赏支持提示">
+              <div class="coffee-copy">
+                <strong>☕ 省下 30 分钟手动打码？请作者喝杯咖啡 ¥5 / ¥6.6 / ¥9.9</strong>
+                <p>脱敏盾核心功能<strong>永久无限次免费</strong>（不设 30 次试用墙、零弹窗拦截）。扫码赞赏可支持持续更新；赞赏满 ¥9.9 也可顺手在下方解锁团队批量 ZIP / 规则包导出。</p>
+                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                  <button id="btnCoffeeToExt" type="button" class="btn btn-outline btn-xs">查看 ¥9.9 团队扩展区</button>
+                  <button id="btnDismissCoffee" type="button" class="btn btn-ghost btn-xs">✕ 暂时收起</button>
+                </div>
+              </div>
+              <div class="coffee-qr">
+                <img id="coffeeQrImg" alt="微信赞赏码" data-src="https://zidliu11-ops.github.io/wechat-tip-qr.jpg" />
+                <div id="coffeeQrOffline" class="coffee-qr-offline hidden">
+                  当前处于本地 <code>file://</code> 离线模式，保持 0 网络请求。<br/>在线扫码：<code>zidliu11-ops.github.io/pii-shield/</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 WORKSPACE (Restore AI Reply) -->
+    <section id="viewStep2" class="workspace hidden">
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">🤖 粘贴 AI 回复（含 [手机号_01] / [自定义_01] 等占位符）</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btnFillDemoAiReply" type="button" class="btn btn-outline btn-xs">✨ 填入模拟 AI 回复体验还原</button>
+              <button id="btnOpenImportVault" type="button" class="btn btn-outline btn-xs">📥 导入映射字典 JSON</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="field-label">
+              <span>AI 输出内容</span>
+              <span class="field-hint">支持标准 [类别_01] 及国产大模型偶发全角 【类别_01】 自动兼容</span>
+            </div>
+            <textarea id="aiReplyInput" rows="14" placeholder="把 DeepSeek / ChatGPT / Claude 生成的回复粘贴到这里（包含 [身份证_01]、[手机号_01]、[自定义_01] 等占位符），点击右侧「一键还原真实信息」即可毫秒级还原..."></textarea>
+            <div class="action-bar">
+              <div class="action-group">
+                <button id="btnRestoreNow" type="button" class="btn btn-emerald">✨ 一键还原真实信息</button>
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-2);cursor:pointer;">
+                  <input id="chkFuzzyBrackets" type="checkbox" checked style="accent-color:var(--emerald);" />
+                  兼容全角【占位符】
+                </label>
+              </div>
+              <button id="btnBackStep1" type="button" class="btn btn-ghost btn-sm">← 返回 Step 1</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">✅ Step 2 还原后的最终文本（真实信息已回填）</div>
+            <div class="view-switch">
+              <button id="btnRestoreViewDiff" type="button" class="view-btn active">绿色高亮回填</button>
+              <button id="btnRestoreViewPlain" type="button" class="view-btn">纯文本输出</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="restoredDiffView" class="diff-surface" aria-live="polite">
+              <div class="empty-state">
+                <strong>等待粘贴 AI 回复</strong>
+                在左侧粘贴含占位符的 AI 回复，或点击「填入模拟 AI 回复体验还原」一键体验双向闭环。
+              </div>
+            </div>
+            <textarea id="restoredPlainView" class="hidden" rows="14" readonly placeholder="还原后的真实文本将显示在这里..."></textarea>
+
+            <div id="restoreStatusBanner" class="callout hidden"></div>
+
+            <div class="action-bar">
+              <div class="action-group">
+                <button id="btnCopyRestored" type="button" class="btn btn-emerald">📋 复制还原结果</button>
+                <button id="btnExportRestored" type="button" class="btn btn-outline">💾 导出还原文件 (.txt)</button>
+              </div>
+              <span id="restoreSummaryPill" class="badge tabular">已还原 0 处</span>
+            </div>
+
+            <!-- Post-restore Coffee Tip mirror slot -->
+            <div id="coffeeTipCardStep2" class="coffee-card hidden" role="region" aria-label="还原完成赞赏支持">
+              <div class="coffee-copy">
+                <strong>🎉 已完成本地安全还原！省下 30 分钟手动核对？请作者喝杯咖啡 ¥5 / ¥6.6 / ¥9.9</strong>
+                <p>全程 0 字节外发服务器。您的自愿赞赏将用于持续维护纯本地隐私安全工具。</p>
+                <div style="margin-top:8px;">
+                  <button id="btnDismissCoffee2" type="button" class="btn btn-ghost btn-xs">✕ 收起</button>
+                </div>
+              </div>
+              <div class="coffee-qr">
+                <img id="coffeeQrImg2" alt="微信赞赏码" data-src="https://zidliu11-ops.github.io/wechat-tip-qr.jpg" />
+                <div id="coffeeQrOffline2" class="coffee-qr-offline hidden">
+                  离线模式 <code>file://</code>（0 网络请求）<br/>在线页：<code>zidliu11-ops.github.io/pii-shield/</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VAULT VIEW (Mapping Dictionary) -->
+    <section id="viewVault" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">🔐 本地映射字典 Vault（仅存当前浏览器内存，刷新即清或手动导出 JSON）</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-2);cursor:pointer;">
+              <input id="chkRevealSecrets" type="checkbox" checked style="accent-color:var(--brand);" />
+              显示明文原值
+            </label>
+            <button id="btnVaultExport" type="button" class="btn btn-primary btn-xs">⬇ 导出映射 JSON</button>
+            <button id="btnVaultImportOpen" type="button" class="btn btn-outline btn-xs">📥 导入 / 粘贴 JSON</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="vaultDropzone" class="dropzone" style="margin-bottom:12px;">
+            <div class="dropzone-text">
+              <strong>跨会话还原？</strong> 直接将之前导出的 <code>pii-mapping-vault.json</code> 拖入此处，或点击右上角「导入 / 粘贴 JSON」恢复映射关系。
+            </div>
+            <span id="vaultEntryBadge" class="badge tabular">0 条映射</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:180px;">可逆占位符</th>
+                  <th style="width:140px;">敏感类别</th>
+                  <th>原始敏感值</th>
+                  <th class="num" style="width:90px;">出现次数</th>
+                </tr>
+              </thead>
+              <tbody id="vaultTableBody">
+                <tr><td colspan="4" style="text-align:center;color:var(--ink-3);padding:24px;">当前映射字典为空，完成 Step 1 脱敏后会自动生成。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise / Team Extensions (Honest, Optional, Zero Core Blocking) -->
+    <section id="enterpriseSection" class="ext-section" aria-label="企业与团队扩展区">
+      <div class="ext-grid">
+        <div id="teamExtCard" class="ext-card">
+          <div>
+            <div class="ext-head">
+              <span id="teamExtBadge" class="badge badge-warn">可选团队扩展 · 绝不限制免费核心功能</span>
+              <div class="ext-price">¥9.9 <span>微信赞赏解锁（本机永久）</span></div>
+            </div>
+            <h3>团队离线规则包导出 &amp; 多文件批量 ZIP 打包</h3>
+            <p>个人日常粘贴文本、单文件脱敏导出、AI 回复一键还原与映射 JSON 导出<strong>永久 100% 免费不限次数</strong>。如需向部门同事一键分发统一黑白名单规则，或一次性将多个脱敏文件 + 映射字典打包为标准 <code>.zip</code>，可自愿赞赏解锁：</p>
+            <ul class="ext-list">
+              <li><strong>离线定制规则包导出/导入</strong>：把开关状态、公司/客户黑名单与白名单打包为 <code>pii-shield-rulepack.json</code>，团队统一合规口径</li>
+              <li><strong>多文件批量标准 ZIP 打包</strong>：纯浏览器内置零依赖 ZIP 编码器（无外部库），一键下载所有已脱敏文件 + <code>pii-mapping-vault.json</code></li>
+            </ul>
+          </div>
+          <div>
+            <div id="teamUnlockedControls" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <button id="btnExportRulePack" type="button" class="btn btn-emerald btn-sm">📦 导出团队规则包 (.json)</button>
+              <button id="btnImportRulePack" type="button" class="btn btn-outline btn-sm">📥 导入团队规则包</button>
+              <button id="btnExportBatchZip" type="button" class="btn btn-primary btn-sm">🗜 多文件批量打包 (.zip)</button>
+            </div>
+            <div id="teamLockedControls">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btnShowQrForTeam" type="button" class="btn btn-dark btn-sm">☕ 扫码微信赞赏 ¥9.9</button>
+                <button id="btnHonorUnlock" type="button" class="btn btn-outline btn-sm">✓ 我已赞赏 ¥9.9 · 立即解锁本机扩展</button>
+              </div>
+              <div class="key-row">
+                <input id="proKeyInput" type="text" placeholder="或输入邮件获取的永久激活码（如 PII-PRO-XXXX-XXXX）" />
+                <button id="btnVerifyKey" type="button" class="btn btn-outline btn-sm">验证激活</button>
+              </div>
+              <div style="font-size:11.5px;color:var(--ink-3);margin-top:6px;">
+                透明诚信机制：无第三方卡顿收银台；如需跨设备通用永久码，赞赏后发截图至 <a href="mailto:zid.liu11@gmail.com">zid.liu11@gmail.com</a> 即可回复发放。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ext-card">
+          <div>
+            <div class="ext-head">
+              <span class="badge badge-brand">企业 / 工程极速定制 · 24h 交付</span>
+              <div class="ext-price">¥99 <span>起 / 含完整 MIT 源码</span></div>
+            </div>
+            <h3>24 小时定制专属行业正则规则 / 本地 CLI 批量脱敏脚本</h3>
+            <p>针对法务合同编号、医疗病历/社保号、银行内部工号、K8s 敏感配置，或需要直接批处理本地 <code>.docx</code> / <code>.xlsx</code> / <code>.pdf</code> 文件夹的企业与研发团队：</p>
+            <ul class="ext-list">
+              <li>按贵司真实脱敏规范（脱敏样例即可，无需真实生产数据）定制专属校验正则与替换规则</li>
+              <li>可交付纯单文件企业定制版 HTML，或零依赖 Python / Node 本地 CLI 命令行脚本 + 单元测试</li>
+              <li>先出可运行 Demo 验收，满意后再付款，零云端依赖，直接通过内网安全审计</li>
+            </ul>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <a class="btn btn-primary btn-sm" href="mailto:zid.liu11@gmail.com?subject=%E8%84%B1%E6%95%8F%E7%9B%BE%20%C2%A599%20%E8%A1%8C%E4%B8%9A%E6%AD%A3%E5%88%99%2FCLI%20%E5%AE%9A%E5%88%B6">✉ 邮件沟通定制需求（zid.liu11@gmail.com）</a>
+            <button id="btnCopyEmail" type="button" class="btn btn-outline btn-sm">复制邮箱</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>脱敏盾 PII Shield v1.0 · MIT 开源协议 · 全量代码内嵌本单页，支持 Ctrl/Cmd+S 离线审计与 <code>file://</code> 直接运行</span>
+    <span>本地自检：<strong id="footerAuditText">0 外部脚本 · 0 外部样式 · 核心脱敏还原 0 网络请求</strong></span>
+  </footer>
+
+  <!-- Tip / Enterprise QR Modal (lazy-loads QR image ONLY when opened on http/https) -->
+  <div id="tipModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="tipModalTitle">☕ 微信赞赏支持 &amp; ¥9.9 团队扩展解锁</span>
+        <button id="btnCloseTipModal" type="button" class="btn btn-ghost btn-xs">✕ 关闭</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">
+          <strong>脱敏盾 PII Shield</strong> 采用 MIT 开源协议，核心文本脱敏、AI 回复一键还原与单文件离线版<strong>永久无限次免费</strong>。如果它帮您守住了客户隐私并省下手动打码时间，欢迎自愿请作者喝杯咖啡（¥5 / ¥6.6 / ¥9.9）：
+        </p>
+        <div class="modal-qr-box">
+          <img id="tipQrImg" alt="微信赞赏码" data-src="https://zidliu11-ops.github.io/wechat-tip-qr.jpg" />
+          <div id="tipQrFallback" class="hidden" style="font-size:12px;color:var(--ink-3);">
+            当前处于离线 / <code>file://</code> 模式，保持 0 网络请求。<br/>
+            在线访问地址：<code>https://zidliu11-ops.github.io/pii-shield/</code>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink-1);margin-top:8px;">微信扫码自愿赞赏（T+0 直达作者）</div>
+        </div>
+        <div class="callout" style="margin-top:0;">
+          • 赞赏满 <strong>¥9.9</strong> 后，可直接点击页面底部「我已赞赏 ¥9.9 · 立即解锁本机扩展」即时开启规则包导出与多文件 ZIP 打包；发截图至 <a href="mailto:zid.liu11@gmail.com">zid.liu11@gmail.com</a> 可获跨设备永久激活码。<br/>
+          • 如需 <strong>¥99 定制专属行业正则 / CLI 批处理脚本</strong>（24h 交付），请直接邮件简述规则样例。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import JSON Modal (used for both Vault JSON and RulePack JSON, drag-and-drop or paste) -->
+  <div id="jsonModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="jsonModalTitle">📥 导入本地 JSON</span>
+        <button id="btnCloseJsonModal" type="button" class="btn btn-ghost btn-xs">✕ 关闭</button>
+      </div>
+      <div class="modal-body">
+        <p id="jsonModalDesc" style="margin-top:0;">请将之前导出的 JSON 内容粘贴到下方，或直接把 `.json` 文件拖入输入框：</p>
+        <textarea id="jsonModalInput" rows="10" placeholder='{"version":"1.0", ...}'></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+          <button id="btnCancelJsonModal" type="button" class="btn btn-outline btn-sm">取消</button>
+          <button id="btnConfirmJsonModal" type="button" class="btn btn-primary btn-sm">确认导入</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Core Pure Masking & Restoration Engine: Shared verbatim with tests/pii.test.mjs -->
+  <script id="core-engine">
+  (function (root) {
+    'use strict';
+
+    const RULE_META = {
+      secret:   { id: 'secret',   label: 'API 密钥',     prefix: '密钥',   priority: 1 },
+      email:    { id: 'email',    label: '电子邮箱',     prefix: '邮箱',   priority: 2 },
+      idcard:   { id: 'idcard',   label: '身份证号',     prefix: '身份证', priority: 3 },
+      taxid:    { id: 'taxid',    label: '统一信用代码', prefix: '税号',   priority: 4 },
+      bankcard: { id: 'bankcard', label: '银行卡号',     prefix: '银行卡', priority: 5 },
+      phone:    { id: 'phone',    label: '中国手机号',   prefix: '手机号', priority: 6 },
+      ipv4:     { id: 'ipv4',     label: 'IPv4 地址',    prefix: 'IP地址', priority: 7 },
+      custom:   { id: 'custom',   label: '自定义敏感词', prefix: '自定义', priority: 8 }
+    };
+
+    const DEFAULT_RULES = {
+      idcard: true,
+      phone: true,
+      taxid: true,
+      bankcard: true,
+      email: true,
+      ipv4: true,
+      secret: true,
+      custom: true
+    };
+
+    const VALID_CN_PROVINCES = new Set([
+      '11','12','13','14','15','21','22','23','31','32','33','34','35','36','37',
+      '41','42','43','44','45','46','50','51','52','53','54','61','62','63','64','65',
+      '71','81','82','91'
+    ]);
+
+    const ID_WEIGHTS = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
+    const ID_CHECK_MAP = ['1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2'];
+
+    const USCC_CHARS = '0123456789ABCDEFGHJKLMNPQRTUWXY';
+    const USCC_WEIGHTS = [1, 3, 9, 27, 19, 26, 16, 17, 20, 29, 25, 13, 8, 24, 10, 30, 28];
+
+    function escapeRegExp(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isAsciiDigit(ch) {
+      return !!ch && ch >= '0' && ch <= '9';
+    }
+
+    function isAsciiAlnum(ch) {
+      return !!ch && /[0-9A-Za-z]/.test(ch);
+    }
+
+    function isTokenChar(ch) {
+      return !!ch && /[0-9A-Za-z_-]/.test(ch);
+    }
+
+    /**
+     * Validates an 18-digit Mainland China Resident ID Card:
+     * - Valid province code
+     * - Valid real calendar birth date (handles leap years)
+     * - ISO 7064:1983 MOD 11-2 checksum
+     */
+    function validateChinaIdCard(id) {
+      if (typeof id !== 'string') return false;
+      const upper = id.toUpperCase();
+      if (!/^[1-9]\d{5}(18|19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{3}[\dX]$/.test(upper)) {
+        return false;
+      }
+      if (!VALID_CN_PROVINCES.has(upper.slice(0, 2))) return false;
+
+      const year = Number(upper.slice(6, 10));
+      const month = Number(upper.slice(10, 12));
+      const day = Number(upper.slice(12, 14));
+      const d = new Date(Date.UTC(year, month - 1, day));
+      if (
+        d.getUTCFullYear() !== year ||
+        d.getUTCMonth() !== month - 1 ||
+        d.getUTCDate() !== day
+      ) {
+        return false;
+      }
+
+      let sum = 0;
+      for (let i = 0; i < 17; i++) {
+        sum += Number(upper[i]) * ID_WEIGHTS[i];
+      }
+      return ID_CHECK_MAP[sum % 11] === upper[17];
+    }
+
+    /**
+     * Validates a 16-19 digit bank card number using the Luhn checksum algorithm.
+     * Rejects all-identical digit strings (e.g. 0000000000000000).
+     */
+    function validateLuhn(raw) {
+      if (typeof raw !== 'string') return false;
+      const digits = raw.replace(/[\s-]/g, '');
+      if (!/^\d{16,19}$/.test(digits)) return false;
+      if (/^(\d)\1+$/.test(digits)) return false;
+
+      let sum = 0;
+      let dbl = false;
+      for (let i = digits.length - 1; i >= 0; i--) {
+        let n = digits.charCodeAt(i) - 48;
+        if (dbl) {
+          n *= 2;
+          if (n > 9) n -= 9;
+        }
+        sum += n;
+        dbl = !dbl;
+      }
+      return sum % 10 === 0;
+    }
+
+    /**
+     * Validates GB 32100-2015 Unified Social Credit Code (18-char Mod-31 checksum).
+     */
+    function validateUsccChecksum(code) {
+      if (typeof code !== 'string' || code.length !== 18) return false;
+      const upper = code.toUpperCase();
+      if (!/^[159Y][1239][0-9]{6}[0-9A-HJ-NPQRTUWXY]{10}$/.test(upper)) return false;
+      let sum = 0;
+      for (let i = 0; i < 17; i++) {
+        const idx = USCC_CHARS.indexOf(upper[i]);
+        if (idx < 0) return false;
+        sum += idx * USCC_WEIGHTS[i];
+      }
+      const checkIdx = (31 - (sum % 31)) % 31;
+      return USCC_CHARS[checkIdx] === upper[17];
+    }
+
+    /**
+     * Practical Chinese Tax ID / USCC check:
+     * Matches 18-char USCC starting with standard registration prefixes (91/92/93/11/12/51/52/53/Y1...).
+     * Requires either valid GB 32100 Mod-31 checksum OR uppercase org-code letter so pure 18-digit order numbers don't false-positive.
+     */
+    function isLikelyUscc(code) {
+      if (typeof code !== 'string' || code.length !== 18) return false;
+      if (!/^(?:9[123]|1[1239]|5[1239]|Y1)[0-9]{6}[0-9A-HJ-NPQRTUWXY]{10}$/.test(code)) return false;
+      if (validateUsccChecksum(code)) return true;
+      // Allow realistic 91/92/93 tax IDs containing uppercase letters in the org-code suffix (e.g. MA1K...)
+      return /^9[123]/.test(code) && /[A-HJ-NPQRTUWXY]/.test(code.slice(8));
+    }
+
+    function parseLineList(input) {
+      if (!input) return [];
+      if (Array.isArray(input)) {
+        return Array.from(new Set(input.map((s) => String(s).trim()).filter(Boolean)));
+      }
+      return Array.from(
+        new Set(
+          String(input)
+            .split(/\r?\n/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+        )
+      );
+    }
+
+    function createEmptyVault() {
+      return {
+        version: '1.0',
+        tool: '脱敏盾 PII Shield',
+        createdAt: new Date().toISOString(),
+        counters: {},
+        forward: {},
+        reverse: {}
+      };
+    }
+
+    function cloneVault(vault) {
+      if (!vault || typeof vault !== 'object') return createEmptyVault();
+      const next = createEmptyVault();
+      next.createdAt = vault.createdAt || next.createdAt;
+      if (vault.counters && typeof vault.counters === 'object') {
+        next.counters = Object.assign({}, vault.counters);
+      }
+      if (vault.forward && typeof vault.forward === 'object') {
+        next.forward = Object.assign({}, vault.forward);
+      }
+      if (vault.reverse && typeof vault.reverse === 'object') {
+        for (const k of Object.keys(vault.reverse)) {
+          const item = vault.reverse[k];
+          next.reverse[k] = typeof item === 'string'
+            ? { value: item, type: 'custom', count: 1 }
+            : Object.assign({}, item);
+        }
+      }
+      return next;
+    }
+
+    function formatPlaceholder(type, seq) {
+      const meta = RULE_META[type] || RULE_META.custom;
+      const num = seq < 10 ? '0' + seq : String(seq);
+      return `[${meta.prefix}_${num}]`;
+    }
+
+    function findProtectedPlaceholderZones(text) {
+      const zones = [];
+      const re = /\[(?:身份证|手机号|银行卡|税号|邮箱|IP地址|密钥|自定义)_\d{2,}\]/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        zones.push({ start: m.index, end: m.index + m[0].length });
+      }
+      return zones;
+    }
+
+    function overlapsAny(span, list) {
+      for (let i = 0; i < list.length; i++) {
+        if (span.start < list[i].end && list[i].start < span.end) return true;
+      }
+      return false;
+    }
+
+    function collectCandidates(text, rules, customTerms) {
+      const candidates = [];
+      const len = text.length;
+
+      function pushIfClean(type, start, end, value) {
+        candidates.push({
+          type,
+          start,
+          end,
+          text: value,
+          priority: RULE_META[type].priority
+        });
+      }
+
+      // 1. Secrets / API Keys
+      if (rules.secret) {
+        const secretPatterns = [
+          /sk-(?:proj-|ant-api\d+-|svcacct-)?[A-Za-z0-9_-]{20,}/g,
+          /(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}/g,
+          /github_pat_[A-Za-z0-9_]{20,}/g,
+          /AKIA[0-9A-Z]{16}/g,
+          /LTAI[A-Za-z0-9]{12,24}/g,
+          /xox[baprs]-[A-Za-z0-9-]{10,}/g,
+          /AIza[0-9A-Za-z_-]{35}/g,
+          /eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g
+        ];
+        for (const re of secretPatterns) {
+          let m;
+          while ((m = re.exec(text)) !== null) {
+            const s = m.index;
+            const e = s + m[0].length;
+            if (!isTokenChar(text[s - 1]) && !isTokenChar(text[e])) {
+              pushIfClean('secret', s, e, m[0]);
+            }
+          }
+        }
+      }
+
+      // 2. Email (excludes retina asset filenames like icon@2x.png)
+      if (rules.email) {
+        const NON_EMAIL_TLDS = new Set([
+          'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico', 'bmp', 'avif',
+          'mp4', 'mp3', 'wav', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'txt',
+          'log', 'json', 'yaml', 'yml', 'css', 'js', 'ts', 'html'
+        ]);
+        const re = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.([A-Za-z]{2,24})/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          const s = m.index;
+          const e = s + m[0].length;
+          const tld = (m[1] || '').toLowerCase();
+          const prev = text[s - 1];
+          const next = text[e];
+          if (
+            !NON_EMAIL_TLDS.has(tld) &&
+            (!prev || !/[A-Za-z0-9._%+-]/.test(prev)) &&
+            (!next || !/[A-Za-z0-9._%+-]/.test(next))
+          ) {
+            pushIfClean('email', s, e, m[0]);
+          }
+        }
+      }
+
+      // 3. Mainland China 18-digit Resident ID Card (ISO 7064 Mod 11-2)
+      if (rules.idcard) {
+        const re = /[1-9]\d{5}(?:18|19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          const s = m.index;
+          const e = s + m[0].length;
+          if (!isAsciiAlnum(text[s - 1]) && !isAsciiAlnum(text[e]) && validateChinaIdCard(m[0])) {
+            pushIfClean('idcard', s, e, m[0]);
+          }
+        }
+      }
+
+      // 4. Unified Social Credit Code / Tax ID (18-char)
+      if (rules.taxid) {
+        const re = /(?:9[123]|1[1239]|5[1239]|Y1)[0-9]{6}[0-9A-HJ-NPQRTUWXY]{10}/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          const s = m.index;
+          const e = s + m[0].length;
+          if (!isAsciiAlnum(text[s - 1]) && !isAsciiAlnum(text[e]) && isLikelyUscc(m[0])) {
+            pushIfClean('taxid', s, e, m[0]);
+          }
+        }
+      }
+
+      // 5. Bank Card Number (16-19 digits, contiguous or 4-digit grouped with space/hyphen, Luhn validated)
+      if (rules.bankcard) {
+        const re = /\d{16,19}|\d{4}(?:([ -])\d{4}){3}(?:\1\d{1,3})?/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          const s = m.index;
+          const e = s + m[0].length;
+          if (!isAsciiAlnum(text[s - 1]) && !isAsciiAlnum(text[e]) && validateLuhn(m[0])) {
+            pushIfClean('bankcard', s, e, m[0]);
+          }
+        }
+      }
+
+      // 6. Mainland China Mobile Phone (11-digit 1[3-9]xxxxxxxxx, contiguous or 3-4-4 grouped)
+      if (rules.phone) {
+        const re = /1[3-9]\d(?:([ -])\d{4}\1\d{4}|\d{8})/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          const s = m.index;
+          const e = s + m[0].length;
+          if (!isAsciiDigit(text[s - 1]) && !isAsciiDigit(text[e])) {
+            pushIfClean('phone', s, e, m[0]);
+          }
+        }
+      }
+
+      // 7. IPv4 Address (avoids matching version strings like v1.2.3.4 or 1.2.3.4.5)
+      if (rules.ipv4) {
+        const re = /(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          const s = m.index;
+          const e = s + m[0].length;
+          const prev = text[s - 1];
+          const next = text[e];
+          if (
+            (!prev || !/[A-Za-z0-9._]/.test(prev)) &&
+            (!next || !/[0-9.]/.test(next))
+          ) {
+            pushIfClean('ipv4', s, e, m[0]);
+          }
+        }
+      }
+
+      // 8. Custom Sensitive Terms (longest-first, literal substring match)
+      if (rules.custom && customTerms.length > 0) {
+        const sortedTerms = customTerms.slice().sort((a, b) => b.length - a.length);
+        for (const term of sortedTerms) {
+          if (!term) continue;
+          const re = new RegExp(escapeRegExp(term), 'g');
+          let m;
+          while ((m = re.exec(text)) !== null) {
+            const s = m.index;
+            const e = s + m[0].length;
+            if (e <= len) {
+              pushIfClean('custom', s, e, m[0]);
+            }
+          }
+        }
+      }
+
+      return candidates;
+    }
+
+    /**
+     * Deterministic Reversible Masking Engine
+     */
+    function maskText(inputText, options) {
+      const text = String(inputText == null ? '' : inputText);
+      const opts = options || {};
+      const rules = Object.assign({}, DEFAULT_RULES, opts.rules || {});
+      const customTerms = parseLineList(opts.customTerms);
+      const whitelist = new Set(parseLineList(opts.whitelist));
+      const vault = opts.vault ? cloneVault(opts.vault) : createEmptyVault();
+
+      const stats = {};
+      for (const key of Object.keys(RULE_META)) stats[key] = 0;
+
+      if (!text) {
+        return {
+          maskedText: '',
+          vault,
+          hits: [],
+          stats,
+          totalHits: 0,
+          uniqueCount: Object.keys(vault.reverse).length
+        };
+      }
+
+      const protectedZones = findProtectedPlaceholderZones(text);
+      const rawCandidates = collectCandidates(text, rules, customTerms).filter((c) => {
+        if (whitelist.has(c.text)) return false;
+        if (overlapsAny(c, protectedZones)) return false;
+        return true;
+      });
+
+      // Resolve overlaps deterministically:
+      // 1) Longer span wins (e.g. full email beats embedded phone; longer custom company name beats short prefix)
+      // 2) Higher-priority detector wins on equal-length spans (e.g. 18-digit China ID beats Luhn bankcard)
+      // 3) Earlier position wins on tie
+      rawCandidates.sort((a, b) => {
+        const lenDiff = (b.end - b.start) - (a.end - a.start);
+        if (lenDiff !== 0) return lenDiff;
+        if (a.priority !== b.priority) return a.priority - b.priority;
+        return a.start - b.start;
+      });
+
+      const accepted = [];
+      for (let i = 0; i < rawCandidates.length; i++) {
+        const cand = rawCandidates[i];
+        if (!overlapsAny(cand, accepted)) {
+          accepted.push(cand);
+        }
+      }
+
+      // Order by appearance in text for human-friendly _01, _02 numbering
+      accepted.sort((a, b) => a.start - b.start);
+
+      let out = '';
+      let cursor = 0;
+      const hits = [];
+
+      for (let i = 0; i < accepted.length; i++) {
+        const span = accepted[i];
+        out += text.slice(cursor, span.start);
+
+        let placeholder = vault.forward[span.text];
+        if (!placeholder) {
+          const nextSeq = (vault.counters[span.type] || 0) + 1;
+          vault.counters[span.type] = nextSeq;
+          placeholder = formatPlaceholder(span.type, nextSeq);
+          vault.forward[span.text] = placeholder;
+          vault.reverse[placeholder] = {
+            value: span.text,
+            type: span.type,
+            count: 0
+          };
+        }
+        vault.reverse[placeholder].count += 1;
+
+        const maskedStart = out.length;
+        out += placeholder;
+        const maskedEnd = out.length;
+
+        stats[span.type] = (stats[span.type] || 0) + 1;
+        hits.push({
+          start: span.start,
+          end: span.end,
+          maskedStart,
+          maskedEnd,
+          original: span.text,
+          placeholder,
+          type: span.type,
+          label: RULE_META[span.type].label
+        });
+
+        cursor = span.end;
+      }
+      out += text.slice(cursor);
+
+      return {
+        maskedText: out,
+        vault,
+        hits,
+        stats,
+        totalHits: hits.length,
+        uniqueCount: Object.keys(vault.reverse).length
+      };
+    }
+
+    /**
+     * Single-pass Reversible Restoration Engine
+     * Guarantees no double-replacement even if an original value looks like a placeholder.
+     */
+    function restoreText(maskedText, vaultInput, options) {
+      const text = String(maskedText == null ? '' : maskedText);
+      const opts = options || {};
+      const fuzzyBrackets = opts.fuzzyBrackets !== false;
+      const vault = cloneVault(vaultInput);
+      const reverseKeys = Object.keys(vault.reverse);
+
+      if (!text || reverseKeys.length === 0) {
+        const unknownOnly = findUnknownPlaceholders(text, vault.reverse, fuzzyBrackets);
+        return {
+          restoredText: text,
+          restoredCount: 0,
+          uniqueRestored: 0,
+          unknownTokens: unknownOnly,
+          hits: []
+        };
+      }
+
+      // Build lookup supporting exact [prefix_01] and optional Chinese LLM full-width 【prefix_01】
+      const lookup = Object.create(null);
+      const patterns = [];
+      const sortedKeys = reverseKeys.slice().sort((a, b) => b.length - a.length);
+      for (const key of sortedKeys) {
+        lookup[key] = { canonical: key, entry: vault.reverse[key] };
+        patterns.push(escapeRegExp(key));
+        if (fuzzyBrackets && key.startsWith('[') && key.endsWith(']')) {
+          const fullWidth = '【' + key.slice(1, -1) + '】';
+          lookup[fullWidth] = { canonical: key, entry: vault.reverse[key] };
+          patterns.push(escapeRegExp(fullWidth));
+        }
+      }
+
+      const re = new RegExp(patterns.join('|'), 'g');
+      let out = '';
+      let cursor = 0;
+      const hits = [];
+      const uniqueSet = new Set();
+      let m;
+
+      while ((m = re.exec(text)) !== null) {
+        const matched = m[0];
+        const found = lookup[matched];
+        if (!found) continue;
+
+        out += text.slice(cursor, m.index);
+        const restoredStart = out.length;
+        const originalVal = found.entry.value;
+        out += originalVal;
+        const restoredEnd = out.length;
+
+        uniqueSet.add(found.canonical);
+        hits.push({
+          start: m.index,
+          end: m.index + matched.length,
+          restoredStart,
+          restoredEnd,
+          placeholder: found.canonical,
+          matchedToken: matched,
+          value: originalVal,
+          type: found.entry.type || 'custom'
+        });
+
+        cursor = m.index + matched.length;
+      }
+      out += text.slice(cursor);
+
+      const unknownTokens = findUnknownPlaceholders(out, vault.reverse, fuzzyBrackets);
+
+      return {
+        restoredText: out,
+        restoredCount: hits.length,
+        uniqueRestored: uniqueSet.size,
+        unknownTokens,
+        hits
+      };
+    }
+
+    function findUnknownPlaceholders(text, reverseMap, fuzzyBrackets) {
+      const re = fuzzyBrackets
+        ? /[\[【](?:身份证|手机号|银行卡|税号|邮箱|IP地址|密钥|自定义)_\d{2,}[\]】]/g
+        : /\[(?:身份证|手机号|银行卡|税号|邮箱|IP地址|密钥|自定义)_\d{2,}\]/g;
+      const found = new Set();
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const norm = m[0].replace(/^【/, '[').replace(/】$/, ']');
+        if (!reverseMap || !reverseMap[norm]) {
+          found.add(m[0]);
+        }
+      }
+      return Array.from(found);
+    }
+
+    /**
+     * Safe HTML Highlight Renderer for Step 1 (Masked View)
+     */
+    function renderMaskedHtml(maskedText, hits) {
+      if (!maskedText) return '';
+      let html = '';
+      let cursor = 0;
+      for (let i = 0; i < hits.length; i++) {
+        const h = hits[i];
+        html += escapeHtml(maskedText.slice(cursor, h.maskedStart));
+        html += `<mark class="tok tok-${escapeHtml(h.type)}" title="${escapeHtml(h.label)} · 原值: ${escapeHtml(h.original)}">${escapeHtml(h.placeholder)}</mark>`;
+        cursor = h.maskedEnd;
+      }
+      html += escapeHtml(maskedText.slice(cursor));
+      return html;
+    }
+
+    /**
+     * Safe HTML Highlight Renderer for Step 2 (Restored View)
+     */
+    function renderRestoredHtml(restoredText, hits) {
+      if (!restoredText) return '';
+      let html = '';
+      let cursor = 0;
+      for (let i = 0; i < hits.length; i++) {
+        const h = hits[i];
+        html += escapeHtml(restoredText.slice(cursor, h.restoredStart));
+        html += `<mark class="tok tok-restored" title="还原自 ${escapeHtml(h.placeholder)}">${escapeHtml(h.value)}</mark>`;
+        cursor = h.restoredEnd;
+      }
+      html += escapeHtml(restoredText.slice(cursor));
+      return html;
+    }
+
+    function maskPreviewValue(val) {
+      const s = String(val || '');
+      if (s.length <= 2) return '*'.repeat(s.length);
+      if (s.length <= 6) return s[0] + '*'.repeat(s.length - 2) + s[s.length - 1];
+      return s.slice(0, 3) + '****' + s.slice(-3);
+    }
+
+    /**
+     * Validates an offline permanent key format (PII-PRO-XXXX-XXXX with FNV checksum, or studio keys).
+     */
+    function verifyPermanentKey(rawKey) {
+      const key = String(rawKey || '').trim().toUpperCase();
+      if (!key) return false;
+      const m = /^PII-PRO-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec(key);
+      if (!m) return false;
+      const payload = m[1];
+      const sig = m[2];
+      let h = 2166136261;
+      const full = 'PIISHIELD2026:' + payload;
+      for (let i = 0; i < full.length; i++) {
+        h ^= full.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      const alphabet = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let expected = '';
+      let x = h;
+      for (let i = 0; i < 4; i++) {
+        expected += alphabet[x % alphabet.length];
+        x = Math.floor(x / alphabet.length);
+      }
+      return sig === expected;
+    }
+
+    /**
+     * Pure-JS Zero-Dependency ZIP Archiver (Store mode 0, UTF-8 flag bit 11, IEEE CRC32)
+     * Input: [{ name: 'file.txt', content: 'string' | Uint8Array }]
+     * Returns: Uint8Array (valid standard .zip binary)
+     */
+    const CRC32_TABLE = (function () {
+      const tbl = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        tbl[i] = c >>> 0;
+      }
+      return tbl;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      }
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function utf8Bytes(str) {
+      if (typeof TextEncoder !== 'undefined') {
+        return new TextEncoder().encode(String(str));
+      }
+      const s = unescape(encodeURIComponent(String(str)));
+      const out = new Uint8Array(s.length);
+      for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+      return out;
+    }
+
+    function createStoredZip(files) {
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        const nameBytes = utf8Bytes(f.name);
+        const dataBytes = f.content instanceof Uint8Array ? f.content : utf8Bytes(f.content);
+        const checksum = crc32(dataBytes);
+
+        // Local file header (30 bytes + name)
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034B50, true); // signature
+        lv.setUint16(4, 20, true);         // version needed
+        lv.setUint16(6, 0x0800, true);     // UTF-8 filename flag
+        lv.setUint16(8, 0, true);          // method: Store (0)
+        lv.setUint16(10, 0, true);         // mod time
+        lv.setUint16(12, 0x5821, true);    // mod date
+        lv.setUint32(14, checksum, true);  // crc32
+        lv.setUint32(18, dataBytes.length, true); // compressed size
+        lv.setUint32(22, dataBytes.length, true); // uncompressed size
+        lv.setUint16(26, nameBytes.length, true); // file name len
+        lv.setUint16(28, 0, true);         // extra len
+        lh.set(nameBytes, 30);
+
+        localParts.push(lh, dataBytes);
+
+        // Central directory header (46 bytes + name)
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014B50, true); // signature
+        cv.setUint16(4, 20, true);         // version made by
+        cv.setUint16(6, 20, true);         // version needed
+        cv.setUint16(8, 0x0800, true);     // UTF-8 flag
+        cv.setUint16(10, 0, true);         // method: Store
+        cv.setUint16(12, 0, true);         // mod time
+        cv.setUint16(14, 0x5821, true);    // mod date
+        cv.setUint32(16, checksum, true);  // crc32
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);         // extra len
+        cv.setUint16(32, 0, true);         // comment len
+        cv.setUint16(34, 0, true);         // disk number
+        cv.setUint16(36, 0, true);         // internal attr
+        cv.setUint32(38, 0, true);         // external attr
+        cv.setUint32(42, offset, true);    // relative offset
+        ch.set(nameBytes, 46);
+
+        centralParts.push(ch);
+        offset += lh.length + dataBytes.length;
+      }
+
+      let centralSize = 0;
+      for (const p of centralParts) centralSize += p.length;
+
+      // End of central directory (22 bytes)
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054B50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalSize = offset + centralSize + eocd.length;
+      const zip = new Uint8Array(totalSize);
+      let pos = 0;
+      for (const p of localParts) { zip.set(p, pos); pos += p.length; }
+      for (const p of centralParts) { zip.set(p, pos); pos += p.length; }
+      zip.set(eocd, pos);
+      return zip;
+    }
+
+    const DEMOS = {
+      contract: {
+        name: '合同与薪酬核对样例',
+        customTerms: '星河科技有限公司\n张伟\n李敏\n昆仑三期核心账务系统',
+        whitelist: '127.0.0.1\nexample@demo.com',
+        text: `【内部项目结算与法务审核请求】
+甲方单位：星河科技有限公司（统一社会信用代码：91310115MA1K38X20T）
+项目名称：昆仑三期核心账务系统年度运维服务合同
+
+一、项目负责人与收款档案
+1. 甲方对接人：张伟，手机号 13812345678，工作邮箱 zhangwei@xinghe-tech.cn
+   身份证号：11010519900307451X
+2. 财务复核人：李敏，手机号 18600123456，对账邮箱 finance@xinghe-tech.cn
+3. 结算对公/代发银行卡号：6222021001123456789
+
+二、紧急说明（需请 DeepSeek 协助起草补充协议条款）
+- 如有发票退回，请第一时间回拨张伟手机号 13812345678（与上文一致）确认开票抬头「星河科技有限公司」。
+- 内网测试地址 127.0.0.1（白名单演示，保留不脱敏）与生产结算网关 10.24.8.15 需在补充协议第 4 条注明数据安全责任。`,
+        aiReply: `已为您起草《昆仑三期核心账务系统补充协议（草案）》关键条款：
+
+1. **主体确认**：甲方 [自定义_01]（税号：[税号_01]）委托实施 [自定义_04] 运维交付。
+2. **授权联系人**：由 [自定义_02]（证件号：[身份证_01]，手机：[手机号_01]，邮箱：[邮箱_01]）负责验收签字；财务结算由 [自定义_03]（手机：[手机号_02]，邮箱：[邮箱_02]）复核。
+3. **付款账户**：款项汇入指定账户 [银行卡_01]；若开票信息有误，须在 2 个工作日内致电 [手机号_01] 重新核对 [自定义_01] 抬头。
+4. **安全边界**：乙方仅可在白名单地址 127.0.0.1 调试，未经书面批准不得直连生产网关 [IP地址_01]。`
+      },
+      log: {
+        name: '研发报错日志与密钥样例',
+        customTerms: '华东核心交易集群\n星河科技有限公司',
+        whitelist: '127.0.0.1',
+        text: `[2026-12-06 09:14:22 ERROR] cluster=华东核心交易集群 owner=星河科技有限公司
+Upstream timeout connecting to 10.88.12.45:6379 from worker 192.168.100.42 (healthcheck 127.0.0.1 OK)
+Env dump:
+  OPENAI_API_KEY=sk-proj-a8K9mN2pQ5rT7vW1xY3zB6cD8eF0gH2jK4lM
+  GITHUB_TOKEN=ghp_A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8
+  AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+Failed callback for customer phone=13911223344, id=31011519881123103X, card=6225880123456783, email=ops-alert@xinghe-tech.cn
+Retry notice: please notify 13911223344 before rotating sk-proj-a8K9mN2pQ5rT7vW1xY3zB6cD8eF0gH2jK4lM.`,
+        aiReply: `根据日志分析，[自定义_01] 出现 Redis 超时排查建议如下：
+
+1. 检查从工作节点 [IP地址_02] 到 [IP地址_01]:6379 的安全组与连接池配置（本地 127.0.0.1 健康检查正常，说明进程存活）。
+2. **高危凭证泄露告警**：日志中已打印出 [密钥_01]、[密钥_02] 与 [密钥_03]，建议立即轮换 [密钥_01] 并关闭环境变量明文打印。
+3. 建议联系受影响用户 [手机号_01]（邮箱：[邮箱_01]，卡号：[银行卡_01]）核实回调补偿状态，并同步 [自定义_02] 运维团队。`
+      }
+    };
+
+    root.PiiShieldEngine = {
+      RULE_META,
+      DEFAULT_RULES,
+      DEMOS,
+      escapeRegExp,
+      escapeHtml,
+      validateChinaIdCard,
+      validateLuhn,
+      validateUsccChecksum,
+      isLikelyUscc,
+      parseLineList,
+      createEmptyVault,
+      cloneVault,
+      maskText,
+      restoreText,
+      renderMaskedHtml,
+      renderRestoredHtml,
+      maskPreviewValue,
+      verifyPermanentKey,
+      crc32,
+      createStoredZip
+    };
+  })(typeof globalThis !== 'undefined' ? globalThis : window);
+  </script>
+
+  <!-- UI Controller -->
+  <script>
+  (function () {
+    'use strict';
+
+    const E = globalThis.PiiShieldEngine;
+    const STORAGE_UNLOCK_KEY = 'pii_shield_team_unlocked_v1';
+
+    const state = {
+      activeTab: 'step1', // 'step1' | 'step2' | 'vault'
+      step1View: 'diff',  // 'diff' | 'plain'
+      step2View: 'diff',  // 'diff' | 'plain'
+      activeDemo: 'contract',
+      files: [],          // [{ name, rawText, maskedText, hits }]
+      activeFileIdx: -1,
+      lastMaskResult: null,
+      lastRestoreResult: null,
+      vault: E.createEmptyVault(),
+      vaultImported: false,
+      jsonModalMode: 'vault', // 'vault' | 'rulepack'
+      teamUnlocked: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      tabStep1: $('tabStep1'),
+      tabStep2: $('tabStep2'),
+      tabVault: $('tabVault'),
+      tabVaultCount: $('tabVaultCount'),
+      viewStep1: $('viewStep1'),
+      viewStep2: $('viewStep2'),
+      viewVault: $('viewVault'),
+
+      kpiTotalHits: $('kpiTotalHits'),
+      kpiUniqueCount: $('kpiUniqueCount'),
+      kpiRestoredHits: $('kpiRestoredHits'),
+      kpiNetCount: $('kpiNetCount'),
+      kpiNetSub: $('kpiNetSub'),
+      catCountsWrap: $('catCountsWrap'),
+
+      rulesPanelBody: $('rulesPanelBody'),
+      btnToggleRulesPanel: $('btnToggleRulesPanel'),
+      btnSelectAllRules: $('btnSelectAllRules'),
+      customTermsInput: $('customTermsInput'),
+      whitelistInput: $('whitelistInput'),
+      rawInput: $('rawInput'),
+      rawCharCount: $('rawCharCount'),
+      fileDropzone: $('fileDropzone'),
+      fileQueueBar: $('fileQueueBar'),
+
+      btnViewDiff: $('btnViewDiff'),
+      btnViewPlain: $('btnViewPlain'),
+      maskedDiffView: $('maskedDiffView'),
+      maskedPlainView: $('maskedPlainView'),
+      btnCopyMasked: $('btnCopyMasked'),
+      btnExportMaskedFile: $('btnExportMaskedFile'),
+      btnExportVaultQuick: $('btnExportVaultQuick'),
+      btnGoStep2: $('btnGoStep2'),
+
+      coffeeTipCard: $('coffeeTipCard'),
+      coffeeQrImg: $('coffeeQrImg'),
+      coffeeQrOffline: $('coffeeQrOffline'),
+      btnCoffeeToExt: $('btnCoffeeToExt'),
+      btnDismissCoffee: $('btnDismissCoffee'),
+
+      aiReplyInput: $('aiReplyInput'),
+      btnFillDemoAiReply: $('btnFillDemoAiReply'),
+      btnOpenImportVault: $('btnOpenImportVault'),
+      btnRestoreNow: $('btnRestoreNow'),
+      chkFuzzyBrackets: $('chkFuzzyBrackets'),
+      btnBackStep1: $('btnBackStep1'),
+      btnRestoreViewDiff: $('btnRestoreViewDiff'),
+      btnRestoreViewPlain: $('btnRestoreViewPlain'),
+      restoredDiffView: $('restoredDiffView'),
+      restoredPlainView: $('restoredPlainView'),
+      restoreStatusBanner: $('restoreStatusBanner'),
+      btnCopyRestored: $('btnCopyRestored'),
+      btnExportRestored: $('btnExportRestored'),
+      restoreSummaryPill: $('restoreSummaryPill'),
+      coffeeTipCardStep2: $('coffeeTipCardStep2'),
+      coffeeQrImg2: $('coffeeQrImg2'),
+      coffeeQrOffline2: $('coffeeQrOffline2'),
+      btnDismissCoffee2: $('btnDismissCoffee2'),
+
+      chkRevealSecrets: $('chkRevealSecrets'),
+      btnVaultExport: $('btnVaultExport'),
+      btnVaultImportOpen: $('btnVaultImportOpen'),
+      vaultDropzone: $('vaultDropzone'),
+      vaultEntryBadge: $('vaultEntryBadge'),
+      vaultTableBody: $('vaultTableBody'),
+
+      teamExtCard: $('teamExtCard'),
+      teamExtBadge: $('teamExtBadge'),
+      teamUnlockedControls: $('teamUnlockedControls'),
+      teamLockedControls: $('teamLockedControls'),
+      btnExportRulePack: $('btnExportRulePack'),
+      btnImportRulePack: $('btnImportRulePack'),
+      btnExportBatchZip: $('btnExportBatchZip'),
+      btnShowQrForTeam: $('btnShowQrForTeam'),
+      btnHonorUnlock: $('btnHonorUnlock'),
+      proKeyInput: $('proKeyInput'),
+      btnVerifyKey: $('btnVerifyKey'),
+      btnCopyEmail: $('btnCopyEmail'),
+
+      btnTopDemo: $('btnTopDemo'),
+      btnDemoContract: $('btnDemoContract'),
+      btnDemoLog: $('btnDemoLog'),
+      btnClearAll: $('btnClearAll'),
+      btnDownloadOffline: $('btnDownloadOffline'),
+      btnOpenTipModal: $('btnOpenTipModal'),
+
+      tipModal: $('tipModal'),
+      btnCloseTipModal: $('btnCloseTipModal'),
+      tipQrImg: $('tipQrImg'),
+      tipQrFallback: $('tipQrFallback'),
+
+      jsonModal: $('jsonModal'),
+      jsonModalTitle: $('jsonModalTitle'),
+      jsonModalDesc: $('jsonModalDesc'),
+      jsonModalInput: $('jsonModalInput'),
+      btnCloseJsonModal: $('btnCloseJsonModal'),
+      btnCancelJsonModal: $('btnCancelJsonModal'),
+      btnConfirmJsonModal: $('btnConfirmJsonModal'),
+
+      footerAuditText: $('footerAuditText'),
+      toast: $('toast')
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.add('hidden'), 2600);
+    }
+
+    function isOfflineProtocol() {
+      return typeof location !== 'undefined' && location.protocol === 'file:';
+    }
+
+    function lazyLoadQr(imgEl, fallbackEl) {
+      if (!imgEl) return;
+      if (isOfflineProtocol()) {
+        imgEl.classList.add('hidden');
+        if (fallbackEl) fallbackEl.classList.remove('hidden');
+        return;
+      }
+      if (!imgEl.getAttribute('src') && imgEl.dataset.src) {
+        imgEl.onerror = () => {
+          imgEl.classList.add('hidden');
+          if (fallbackEl) fallbackEl.classList.remove('hidden');
+        };
+        imgEl.src = imgEl.dataset.src;
+      }
+    }
+
+    function getEnabledRules() {
+      const rules = {};
+      document.querySelectorAll('input[data-rule]').forEach((cb) => {
+        rules[cb.dataset.rule] = cb.checked;
+      });
+      return rules;
+    }
+
+    function setEnabledRules(rulesObj) {
+      if (!rulesObj || typeof rulesObj !== 'object') return;
+      document.querySelectorAll('input[data-rule]').forEach((cb) => {
+        if (typeof rulesObj[cb.dataset.rule] === 'boolean') {
+          cb.checked = rulesObj[cb.dataset.rule];
+        }
+      });
+    }
+
+    function copyText(text, successMsg) {
+      if (!text) {
+        showToast('当前没有可复制的内容');
+        return false;
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+      return true;
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('请手动选中并复制内容');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadBlob(filename, content, mime) {
+      const blob = content instanceof Blob ? content : new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      els.viewStep1.classList.toggle('hidden', tab !== 'step1');
+      els.viewStep2.classList.toggle('hidden', tab !== 'step2');
+      els.viewVault.classList.toggle('hidden', tab !== 'vault');
+
+      els.tabStep1.className = 'step-tab' + (tab === 'step1' ? ' active' : '');
+      els.tabStep2.className = 'step-tab' + (tab === 'step2' ? ' active-restore' : '');
+      els.tabVault.className = 'step-tab' + (tab === 'vault' ? ' active' : '');
+
+      els.tabStep1.setAttribute('aria-selected', String(tab === 'step1'));
+      els.tabStep2.setAttribute('aria-selected', String(tab === 'step2'));
+      els.tabVault.setAttribute('aria-selected', String(tab === 'vault'));
+
+      if (tab === 'vault') renderVaultTable();
+    }
+
+    function runMasking() {
+      const rules = getEnabledRules();
+      const customTerms = els.customTermsInput.value;
+      const whitelist = els.whitelistInput.value;
+
+      // Sync active file content if multi-file queue is active
+      if (state.activeFileIdx >= 0 && state.files[state.activeFileIdx]) {
+        state.files[state.activeFileIdx].rawText = els.rawInput.value;
+      }
+
+      let sharedVault = state.vaultImported ? E.cloneVault(state.vault) : E.createEmptyVault();
+      let aggregateStats = {};
+      for (const k of Object.keys(E.RULE_META)) aggregateStats[k] = 0;
+      let totalHitsAll = 0;
+      let activeRes = null;
+
+      if (state.files.length > 0) {
+        for (let i = 0; i < state.files.length; i++) {
+          const f = state.files[i];
+          const res = E.maskText(f.rawText, {
+            rules,
+            customTerms,
+            whitelist,
+            vault: sharedVault
+          });
+          sharedVault = res.vault;
+          f.maskedText = res.maskedText;
+          f.hits = res.hits;
+          f.hitCount = res.totalHits;
+          totalHitsAll += res.totalHits;
+          for (const k of Object.keys(res.stats)) {
+            aggregateStats[k] += res.stats[k];
+          }
+          if (i === state.activeFileIdx) activeRes = res;
+        }
+        if (!activeRes) {
+          state.activeFileIdx = 0;
+          activeRes = E.maskText(state.files[0].rawText, { rules, customTerms, whitelist, vault: E.createEmptyVault() });
+        }
+      } else {
+        activeRes = E.maskText(els.rawInput.value, {
+          rules,
+          customTerms,
+          whitelist,
+          vault: sharedVault
+        });
+        sharedVault = activeRes.vault;
+        totalHitsAll = activeRes.totalHits;
+        aggregateStats = activeRes.stats;
+      }
+
+      state.vault = sharedVault;
+      state.lastMaskResult = activeRes;
+
+      // Update raw char count
+      els.rawCharCount.textContent = `${els.rawInput.value.length} 字符`;
+
+      // Render KPIs
+      const uniqueCount = Object.keys(sharedVault.reverse).length;
+      els.kpiTotalHits.textContent = String(totalHitsAll);
+      els.kpiUniqueCount.textContent = String(uniqueCount);
+      els.tabVaultCount.textContent = `(${uniqueCount})`;
+
+      // Render Category Pills
+      els.catCountsWrap.querySelectorAll('.cat-pill').forEach((pill) => {
+        const t = pill.dataset.type;
+        const count = aggregateStats[t] || 0;
+        const prefix = E.RULE_META[t].prefix;
+        pill.textContent = `${prefix} ×${count}`;
+        pill.classList.toggle('hit', count > 0);
+      });
+
+      // Render Step 1 Output
+      if (!els.rawInput.value.trim()) {
+        els.maskedDiffView.innerHTML = `<div class="empty-state"><strong>尚未输入待脱敏文本</strong>在左侧粘贴文本、拖入本地文件，或点击上方「一键体验演示」查看实时高亮脱敏效果。</div>`;
+        els.maskedPlainView.value = '';
+      } else {
+        els.maskedDiffView.innerHTML = E.renderMaskedHtml(activeRes.maskedText, activeRes.hits);
+        els.maskedPlainView.value = activeRes.maskedText;
+      }
+
+      renderFileQueue();
+      renderVaultTable();
+    }
+
+    function renderFileQueue() {
+      if (state.files.length === 0) {
+        els.fileQueueBar.classList.add('hidden');
+        els.fileQueueBar.innerHTML = '';
+        return;
+      }
+      els.fileQueueBar.classList.remove('hidden');
+      els.fileQueueBar.innerHTML = state.files.map((f, idx) => {
+        const cls = idx === state.activeFileIdx ? 'file-chip active' : 'file-chip';
+        return `<span class="${cls}" data-file-idx="${idx}">📄 ${E.escapeHtml(f.name)} (${f.hitCount || 0}) <span class="x-del" data-del-idx="${idx}" title="移除文件">×</span></span>`;
+      }).join('');
+    }
+
+    function renderVaultTable() {
+      const entries = Object.keys(state.vault.reverse);
+      els.vaultEntryBadge.textContent = `${entries.length} 条映射`;
+      if (entries.length === 0) {
+        els.vaultTableBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--ink-3);padding:24px;">当前映射字典为空，完成 Step 1 脱敏后会自动生成。</td></tr>';
+        return;
+      }
+      const reveal = els.chkRevealSecrets.checked;
+      els.vaultTableBody.innerHTML = entries.map((placeholder) => {
+        const item = state.vault.reverse[placeholder];
+        const meta = E.RULE_META[item.type] || E.RULE_META.custom;
+        const displayVal = reveal ? item.value : E.maskPreviewValue(item.value);
+        return `<tr>
+          <td><span class="tok tok-${E.escapeHtml(item.type)}">${E.escapeHtml(placeholder)}</span></td>
+          <td>${E.escapeHtml(meta.label)}</td>
+          <td class="mono">${E.escapeHtml(displayVal)}</td>
+          <td class="num mono">${item.count || 1}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function runRestore(showCoffeeAfter) {
+      const input = els.aiReplyInput.value;
+      const res = E.restoreText(input, state.vault, {
+        fuzzyBrackets: els.chkFuzzyBrackets.checked
+      });
+      state.lastRestoreResult = res;
+
+      els.kpiRestoredHits.textContent = String(res.restoredCount);
+      els.restoreSummaryPill.textContent = `已还原 ${res.restoredCount} 处（${res.uniqueRestored} 个实体）`;
+
+      if (!input.trim()) {
+        els.restoredDiffView.innerHTML = `<div class="empty-state"><strong>等待粘贴 AI 回复</strong>在左侧粘贴含占位符的 AI 回复，或点击「填入模拟 AI 回复体验还原」一键体验双向闭环。</div>`;
+        els.restoredPlainView.value = '';
+        els.restoreStatusBanner.classList.add('hidden');
+        return;
+      }
+
+      els.restoredDiffView.innerHTML = E.renderRestoredHtml(res.restoredText, res.hits);
+      els.restoredPlainView.value = res.restoredText;
+
+      if (res.unknownTokens.length > 0) {
+        els.restoreStatusBanner.className = 'callout callout-warn';
+        els.restoreStatusBanner.innerHTML = `<strong>注意：</strong>检测到 ${res.unknownTokens.length} 个未在当前字典中命中的占位符：<code>${E.escapeHtml(res.unknownTokens.join('、'))}</code>。如果您刷新过页面，请点击上方「导入映射字典 JSON」。`;
+        els.restoreStatusBanner.classList.remove('hidden');
+      } else if (res.restoredCount > 0) {
+        els.restoreStatusBanner.className = 'callout callout-ok';
+        els.restoreStatusBanner.innerHTML = `<strong>还原成功：</strong>已 100% 精准回填 <strong>${res.restoredCount}</strong> 处敏感信息（涉及 ${res.uniqueRestored} 个唯一实体），全程本地内存执行，0 字节上传。`;
+        els.restoreStatusBanner.classList.remove('hidden');
+      } else {
+        els.restoreStatusBanner.className = 'callout';
+        els.restoreStatusBanner.innerHTML = `未在当前回复中发现可还原的占位符。请确认已完成 Step 1 脱敏，或导入对应的映射字典 JSON。`;
+        els.restoreStatusBanner.classList.remove('hidden');
+      }
+
+      if (showCoffeeAfter && res.restoredCount > 0) {
+        revealCoffeeCard(2);
+      }
+    }
+
+    function revealCoffeeCard(stepNum) {
+      if (stepNum === 1) {
+        els.coffeeTipCard.classList.remove('hidden');
+        lazyLoadQr(els.coffeeQrImg, els.coffeeQrOffline);
+      } else {
+        els.coffeeTipCardStep2.classList.remove('hidden');
+        lazyLoadQr(els.coffeeQrImg2, els.coffeeQrOffline2);
+      }
+    }
+
+    function loadDemo(key) {
+      const demo = E.DEMOS[key] || E.DEMOS.contract;
+      state.activeDemo = key;
+      state.files = [];
+      state.activeFileIdx = -1;
+      state.vaultImported = false;
+      setEnabledRules(E.DEFAULT_RULES);
+      els.customTermsInput.value = demo.customTerms;
+      els.whitelistInput.value = demo.whitelist;
+      els.rawInput.value = demo.text;
+      els.aiReplyInput.value = '';
+      switchTab('step1');
+      runMasking();
+      showToast(`已加载「${demo.name}」并完成本地脱敏`);
+    }
+
+    function handleDroppedFiles(fileList) {
+      const allowedExt = /\.(txt|md|csv|json|log)$/i;
+      const incoming = Array.from(fileList || []).filter((f) => allowedExt.test(f.name) || f.type.startsWith('text/'));
+      if (incoming.length === 0) {
+        showToast('请拖入 .txt / .md / .csv / .json / .log 文本类文件');
+        return;
+      }
+
+      let remaining = incoming.length;
+      incoming.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const text = String(reader.result || '');
+          const existingIdx = state.files.findIndex((x) => x.name === file.name);
+          if (existingIdx >= 0) {
+            state.files[existingIdx].rawText = text;
+            state.activeFileIdx = existingIdx;
+          } else {
+            state.files.push({ name: file.name, rawText: text, maskedText: '', hits: [], hitCount: 0 });
+            state.activeFileIdx = state.files.length - 1;
+          }
+          remaining -= 1;
+          if (remaining === 0) {
+            els.rawInput.value = state.files[state.activeFileIdx].rawText;
+            runMasking();
+            showToast(`已纯本地载入 ${incoming.length} 个文件并完成脱敏`);
+          }
+        };
+        reader.onerror = () => {
+          remaining -= 1;
+          showToast(`读取文件 ${file.name} 失败`);
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+    }
+
+    function applyTeamUnlockState(unlocked) {
+      state.teamUnlocked = !!unlocked;
+      els.teamExtCard.classList.toggle('unlocked', state.teamUnlocked);
+      els.teamUnlockedControls.classList.toggle('hidden', !state.teamUnlocked);
+      els.teamLockedControls.classList.toggle('hidden', state.teamUnlocked);
+      if (state.teamUnlocked) {
+        els.teamExtBadge.className = 'badge badge-ok';
+        els.teamExtBadge.textContent = '✓ 团队扩展已本机解锁';
+      } else {
+        els.teamExtBadge.className = 'badge badge-warn';
+        els.teamExtBadge.textContent = '可选团队扩展 · 绝不限制免费核心功能';
+      }
+    }
+
+    function initTeamUnlock() {
+      try {
+        if (localStorage.getItem(STORAGE_UNLOCK_KEY)) {
+          applyTeamUnlockState(true);
+        }
+      } catch (e) {
+        // Ignore storage restriction on sandboxed file://
+      }
+    }
+
+    function openJsonModal(mode) {
+      state.jsonModalMode = mode;
+      els.jsonModalInput.value = '';
+      if (mode === 'vault') {
+        els.jsonModalTitle.textContent = '📥 导入映射字典 JSON（跨会话还原）';
+        els.jsonModalDesc.textContent = '请粘贴先前导出的 pii-mapping-vault.json 内容，或把该 .json 文件直接拖入下方输入框：';
+      } else {
+        els.jsonModalTitle.textContent = '📥 导入团队定制规则包 JSON';
+        els.jsonModalDesc.textContent = '请粘贴 pii-shield-rulepack.json 内容，一键同步规则开关、自定义敏感词与白名单：';
+      }
+      els.jsonModal.classList.remove('hidden');
+      els.jsonModalInput.focus();
+    }
+
+    function importVaultJsonString(rawStr) {
+      const parsed = JSON.parse(rawStr);
+      if (!parsed || typeof parsed !== 'object' || !parsed.reverse || typeof parsed.reverse !== 'object') {
+        throw new Error('缺少 reverse 映射表字段');
+      }
+      state.vault = E.cloneVault(parsed);
+      state.vaultImported = true;
+      const n = Object.keys(state.vault.reverse).length;
+      els.tabVaultCount.textContent = `(${n})`;
+      els.kpiUniqueCount.textContent = String(n);
+      renderVaultTable();
+      if (els.aiReplyInput.value.trim()) runRestore(false);
+      showToast(`已成功导入 ${n} 条本地映射记录`);
+    }
+
+    function importRulePackJsonString(rawStr) {
+      const parsed = JSON.parse(rawStr);
+      if (!parsed || typeof parsed !== 'object' || !parsed.rules) {
+        throw new Error('缺少 rules 配置字段');
+      }
+      setEnabledRules(parsed.rules);
+      if (typeof parsed.customTerms === 'string') els.customTermsInput.value = parsed.customTerms;
+      if (typeof parsed.whitelist === 'string') els.whitelistInput.value = parsed.whitelist;
+      runMasking();
+      showToast('已同步导入团队定制规则包并刷新脱敏结果');
+    }
+
+    function runSelfNetworkAudit() {
+      const extScripts = document.querySelectorAll('script[src]').length;
+      const extStyles = document.querySelectorAll('link[rel="stylesheet"][href]').length;
+      els.footerAuditText.textContent = `${extScripts} 外部脚本 · ${extStyles} 外部样式 · 核心脱敏还原 0 网络请求`;
+      els.kpiNetSub.textContent = isOfflineProtocol()
+        ? '当前为 file:// 纯离线本地文件模式'
+        : '脱敏/还原全程 0 请求 · 支持断网直开';
+    }
+
+    // Event bindings: Tabs
+    els.tabStep1.addEventListener('click', () => switchTab('step1'));
+    els.tabStep2.addEventListener('click', () => switchTab('step2'));
+    els.tabVault.addEventListener('click', () => switchTab('vault'));
+    els.btnGoStep2.addEventListener('click', () => {
+      switchTab('step2');
+      els.aiReplyInput.focus();
+    });
+    els.btnBackStep1.addEventListener('click', () => switchTab('step1'));
+
+    // Event bindings: Demo & Clear
+    els.btnTopDemo.addEventListener('click', () => loadDemo('contract'));
+    els.btnDemoContract.addEventListener('click', () => loadDemo('contract'));
+    els.btnDemoLog.addEventListener('click', () => loadDemo('log'));
+    els.btnClearAll.addEventListener('click', () => {
+      state.files = [];
+      state.activeFileIdx = -1;
+      state.vault = E.createEmptyVault();
+      state.vaultImported = false;
+      els.rawInput.value = '';
+      els.aiReplyInput.value = '';
+      els.customTermsInput.value = '';
+      els.whitelistInput.value = '';
+      els.coffeeTipCard.classList.add('hidden');
+      els.coffeeTipCardStep2.classList.add('hidden');
+      runMasking();
+      runRestore(false);
+      showToast('已清空全部输入与本地内存映射');
+    });
+
+    // Rules & Live Input
+    document.querySelectorAll('input[data-rule]').forEach((cb) => {
+      cb.addEventListener('change', runMasking);
+    });
+    els.btnSelectAllRules.addEventListener('click', () => {
+      setEnabledRules(E.DEFAULT_RULES);
+      runMasking();
+    });
+    els.btnToggleRulesPanel.addEventListener('click', () => {
+      const hidden = els.rulesPanelBody.classList.toggle('hidden');
+      els.btnToggleRulesPanel.textContent = hidden ? '展开规则' : '折叠规则';
+    });
+    els.customTermsInput.addEventListener('input', runMasking);
+    els.whitelistInput.addEventListener('input', runMasking);
+    els.rawInput.addEventListener('input', runMasking);
+
+    // Drag & Drop Files (Step 1)
+    ['dragenter', 'dragover'].forEach((evName) => {
+      els.fileDropzone.addEventListener(evName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        els.fileDropzone.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evName) => {
+      els.fileDropzone.addEventListener(evName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        els.fileDropzone.classList.remove('dragover');
+      });
+    });
+    els.fileDropzone.addEventListener('drop', (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        handleDroppedFiles(e.dataTransfer.files);
+      }
+    });
+
+    // File queue click/delete
+    els.fileQueueBar.addEventListener('click', (e) => {
+      const delIdx = e.target.getAttribute('data-del-idx');
+      if (delIdx !== null) {
+        const idx = Number(delIdx);
+        state.files.splice(idx, 1);
+        if (state.files.length === 0) {
+          state.activeFileIdx = -1;
+          els.rawInput.value = '';
+        } else {
+          state.activeFileIdx = Math.min(idx, state.files.length - 1);
+          els.rawInput.value = state.files[state.activeFileIdx].rawText;
+        }
+        runMasking();
+        return;
+      }
+      const chip = e.target.closest('[data-file-idx]');
+      if (chip) {
+        const idx = Number(chip.getAttribute('data-file-idx'));
+        state.activeFileIdx = idx;
+        els.rawInput.value = state.files[idx].rawText;
+        runMasking();
+      }
+    });
+
+    // Step 1 View Switch & Export Actions
+    els.btnViewDiff.addEventListener('click', () => {
+      state.step1View = 'diff';
+      els.btnViewDiff.classList.add('active');
+      els.btnViewPlain.classList.remove('active');
+      els.maskedDiffView.classList.remove('hidden');
+      els.maskedPlainView.classList.add('hidden');
+    });
+    els.btnViewPlain.addEventListener('click', () => {
+      state.step1View = 'plain';
+      els.btnViewPlain.classList.add('active');
+      els.btnViewDiff.classList.remove('active');
+      els.maskedPlainView.classList.remove('hidden');
+      els.maskedDiffView.classList.add('hidden');
+    });
+
+    els.btnCopyMasked.addEventListener('click', () => {
+      const txt = state.lastMaskResult ? state.lastMaskResult.maskedText : '';
+      if (copyText(txt, '已复制脱敏文本！可直接安全粘贴到 DeepSeek / ChatGPT / Claude')) {
+        revealCoffeeCard(1);
+      }
+    });
+
+    els.btnExportMaskedFile.addEventListener('click', () => {
+      const txt = state.lastMaskResult ? state.lastMaskResult.maskedText : '';
+      if (!txt) { showToast('当前没有可导出的脱敏文本'); return; }
+      const baseName = state.activeFileIdx >= 0 && state.files[state.activeFileIdx]
+        ? 'masked-' + state.files[state.activeFileIdx].name
+        : 'pii-shield-masked.txt';
+      downloadBlob(baseName, txt, 'text/plain;charset=utf-8');
+      showToast(`已导出脱敏文件 (${baseName})`);
+      revealCoffeeCard(1);
+    });
+
+    function exportVaultFile() {
+      const entries = Object.keys(state.vault.reverse);
+      if (entries.length === 0) {
+        showToast('当前映射字典为空，请先执行脱敏');
+        return;
+      }
+      downloadBlob('pii-mapping-vault.json', JSON.stringify(state.vault, null, 2), 'application/json;charset=utf-8');
+      showToast('已导出本地映射字典 (pii-mapping-vault.json)，请妥善本地保管');
+    }
+    els.btnExportVaultQuick.addEventListener('click', exportVaultFile);
+    els.btnVaultExport.addEventListener('click', exportVaultFile);
+
+    // Coffee Tip Dismiss / Jump
+    els.btnDismissCoffee.addEventListener('click', () => els.coffeeTipCard.classList.add('hidden'));
+    els.btnDismissCoffee2.addEventListener('click', () => els.coffeeTipCardStep2.classList.add('hidden'));
+    els.btnCoffeeToExt.addEventListener('click', () => {
+      $('enterpriseSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Step 2 Restore Actions
+    els.btnFillDemoAiReply.addEventListener('click', () => {
+      if (Object.keys(state.vault.reverse).length === 0) {
+        loadDemo(state.activeDemo || 'contract');
+        switchTab('step2');
+      }
+      const demo = E.DEMOS[state.activeDemo] || E.DEMOS.contract;
+      els.aiReplyInput.value = demo.aiReply;
+      runRestore(true);
+      showToast('已填入模拟 AI 回复并完成一键还原');
+    });
+    els.btnRestoreNow.addEventListener('click', () => {
+      runRestore(true);
+      if (state.lastRestoreResult && state.lastRestoreResult.restoredCount > 0) {
+        showToast(`已精准还原 ${state.lastRestoreResult.restoredCount} 处真实信息`);
+      }
+    });
+    els.aiReplyInput.addEventListener('input', () => runRestore(false));
+    els.chkFuzzyBrackets.addEventListener('change', () => runRestore(false));
+
+    els.btnRestoreViewDiff.addEventListener('click', () => {
+      state.step2View = 'diff';
+      els.btnRestoreViewDiff.classList.add('active');
+      els.btnRestoreViewPlain.classList.remove('active');
+      els.restoredDiffView.classList.remove('hidden');
+      els.restoredPlainView.classList.add('hidden');
+    });
+    els.btnRestoreViewPlain.addEventListener('click', () => {
+      state.step2View = 'plain';
+      els.btnRestoreViewPlain.classList.add('active');
+      els.btnRestoreViewDiff.classList.remove('active');
+      els.restoredPlainView.classList.remove('hidden');
+      els.restoredDiffView.classList.add('hidden');
+    });
+    els.btnCopyRestored.addEventListener('click', () => {
+      const txt = state.lastRestoreResult ? state.lastRestoreResult.restoredText : '';
+      if (copyText(txt, '已复制还原后的真实结果')) {
+        revealCoffeeCard(2);
+      }
+    });
+    els.btnExportRestored.addEventListener('click', () => {
+      const txt = state.lastRestoreResult ? state.lastRestoreResult.restoredText : '';
+      if (!txt) { showToast('当前没有可导出的还原内容'); return; }
+      downloadBlob('pii-shield-restored.txt', txt, 'text/plain;charset=utf-8');
+      showToast('已导出还原文件 (pii-shield-restored.txt)');
+    });
+
+    // Vault view & drag-drop JSON
+    els.chkRevealSecrets.addEventListener('change', renderVaultTable);
+    els.btnOpenImportVault.addEventListener('click', () => openJsonModal('vault'));
+    els.btnVaultImportOpen.addEventListener('click', () => openJsonModal('vault'));
+
+    ['dragenter', 'dragover'].forEach((evName) => {
+      els.vaultDropzone.addEventListener(evName, (e) => {
+        e.preventDefault();
+        els.vaultDropzone.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evName) => {
+      els.vaultDropzone.addEventListener(evName, (e) => {
+        e.preventDefault();
+        els.vaultDropzone.classList.remove('dragover');
+      });
+    });
+    els.vaultDropzone.addEventListener('drop', (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          importVaultJsonString(String(r.result || ''));
+        } catch (err) {
+          showToast('映射字典 JSON 解析失败：' + err.message);
+        }
+      };
+      r.readAsText(f, 'utf-8');
+    });
+
+    // JSON Modal
+    els.btnCloseJsonModal.addEventListener('click', () => els.jsonModal.classList.add('hidden'));
+    els.btnCancelJsonModal.addEventListener('click', () => els.jsonModal.classList.add('hidden'));
+    els.jsonModal.addEventListener('click', (e) => {
+      if (e.target === els.jsonModal) els.jsonModal.classList.add('hidden');
+    });
+    els.jsonModalInput.addEventListener('dragover', (e) => e.preventDefault());
+    els.jsonModalInput.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { els.jsonModalInput.value = String(r.result || ''); };
+      r.readAsText(f, 'utf-8');
+    });
+    els.btnConfirmJsonModal.addEventListener('click', () => {
+      const raw = els.jsonModalInput.value.trim();
+      if (!raw) { showToast('请先粘贴 JSON 内容'); return; }
+      try {
+        if (state.jsonModalMode === 'vault') {
+          importVaultJsonString(raw);
+        } else {
+          importRulePackJsonString(raw);
+        }
+        els.jsonModal.classList.add('hidden');
+      } catch (err) {
+        showToast('JSON 格式错误：' + err.message);
+      }
+    });
+
+    // Team Extensions (¥9.9 Honor-Pass + Permanent Key + RulePack + Pure-JS ZIP)
+    els.btnHonorUnlock.addEventListener('click', () => {
+      try { localStorage.setItem(STORAGE_UNLOCK_KEY, 'honor-' + Date.now()); } catch (e) {}
+      applyTeamUnlockState(true);
+      showToast('感谢赞赏支持！已即时解锁本机规则包导出与批量 ZIP 打包');
+    });
+    els.btnVerifyKey.addEventListener('click', () => {
+      const code = els.proKeyInput.value.trim();
+      if (E.verifyPermanentKey(code)) {
+        try { localStorage.setItem(STORAGE_UNLOCK_KEY, 'key-' + code.toUpperCase()); } catch (e) {}
+        applyTeamUnlockState(true);
+        showToast('永久激活码验证通过！已解锁团队扩展功能');
+      } else {
+        showToast('激活码格式或校验未通过，可点击上方赞赏后一键解锁，或邮件联系 zid.liu11@gmail.com');
+      }
+    });
+    els.btnExportRulePack.addEventListener('click', () => {
+      const pack = {
+        version: '1.0',
+        tool: '脱敏盾 PII Shield RulePack',
+        exportedAt: new Date().toISOString(),
+        rules: getEnabledRules(),
+        customTerms: els.customTermsInput.value,
+        whitelist: els.whitelistInput.value
+      };
+      downloadBlob('pii-shield-rulepack.json', JSON.stringify(pack, null, 2), 'application/json;charset=utf-8');
+      showToast('已导出团队定制规则包 (pii-shield-rulepack.json)');
+    });
+    els.btnImportRulePack.addEventListener('click', () => openJsonModal('rulepack'));
+    els.btnExportBatchZip.addEventListener('click', () => {
+      const zipEntries = [];
+      if (state.files.length > 0) {
+        state.files.forEach((f) => {
+          zipEntries.push({ name: 'masked/' + f.name, content: f.maskedText || '' });
+        });
+      } else if (state.lastMaskResult && state.lastMaskResult.maskedText) {
+        zipEntries.push({ name: 'masked/pii-shield-masked.txt', content: state.lastMaskResult.maskedText });
+      } else {
+        showToast('请先输入文本或拖入待脱敏文件');
+        return;
+      }
+      zipEntries.push({
+        name: 'pii-mapping-vault.json',
+        content: JSON.stringify(state.vault, null, 2)
+      });
+      zipEntries.push({
+        name: 'README.txt',
+        content: '脱敏盾 PII Shield 批量离线脱敏包\n- masked/ 目录内文件可安全发送给 AI\n- pii-mapping-vault.json 含原始敏感映射，请仅保存在本地内网，切勿上传！\n'
+      });
+      const zipBytes = E.createStoredZip(zipEntries);
+      downloadBlob('pii-shield-batch-bundle.zip', new Blob([zipBytes], { type: 'application/zip' }));
+      showToast(`已纯本地生成标准 ZIP 打包（含 ${zipEntries.length} 个文件）`);
+    });
+    els.btnCopyEmail.addEventListener('click', () => copyText('zid.liu11@gmail.com', '已复制联系邮箱 zid.liu11@gmail.com'));
+
+    // Tip Modal (lazy-loads canonical QR ONLY when opened)
+    function openTipModal() {
+      lazyLoadQr(els.tipQrImg, els.tipQrFallback);
+      els.tipModal.classList.remove('hidden');
+    }
+    els.btnOpenTipModal.addEventListener('click', openTipModal);
+    els.btnShowQrForTeam.addEventListener('click', openTipModal);
+    els.btnCloseTipModal.addEventListener('click', () => els.tipModal.classList.add('hidden'));
+    els.tipModal.addEventListener('click', (e) => {
+      if (e.target === els.tipModal) els.tipModal.classList.add('hidden');
+    });
+
+    // Offline Single-File HTML Download (clones clean DOM with zero eager external src)
+    els.btnDownloadOffline.addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      ['tipModal', 'jsonModal', 'toast', 'coffeeTipCard', 'coffeeTipCardStep2'].forEach((id) => {
+        const node = clone.querySelector('#' + id);
+        if (node) node.classList.add('hidden');
+      });
+      clone.querySelectorAll('img[data-src]').forEach((img) => {
+        img.removeAttribute('src');
+        img.classList.remove('hidden');
+      });
+      clone.querySelectorAll('.coffee-qr-offline, #tipQrFallback').forEach((fb) => fb.classList.add('hidden'));
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      downloadBlob('pii-shield-offline.html', html, 'text/html;charset=utf-8');
+      showToast('已下载纯单文件离线版 (pii-shield-offline.html)，断网 / file:// 直接可用');
+    });
+
+    // Init
+    initTeamUnlock();
+    runSelfNetworkAudit();
+    loadDemo('contract');
+  })();
+  </script>
+</body>
+</html>
