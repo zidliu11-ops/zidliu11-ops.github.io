@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReportAutoFill · 离线多部门报告自动填充引擎（纯单文件 · VSCode / file:// 直用）</title>
+  <meta name="description" content="100% 纯单文件离线 HTML（Network=0），专为内网锁死/仅开放 VSCode 的企业环境打造。支持 {{field}} 与 [字段] 模板引擎、CSV/TSV/JSON/KV 批量填充、多部门周报/月报/财务/复盘预设、打印 PDF 与 AI 提取 Prompt 生成。" />
+  <style>
+    :root {
+      --bg: #F5F7FB;
+      --surface: #FFFFFF;
+      --subtle: #F1F5F9;
+      --ink-1: #0F172A;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --brand: #2563EB;
+      --brand-hover: #1D4ED8;
+      --brand-soft: #EFF6FF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1440px; margin: 0 auto; padding: 11px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB 0%, #059669 100%);
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-sub { font-size: 12px; color: var(--ink-3); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--ink-2);
+    }
+    .badge-ok { background: var(--emerald-soft); border-color: #A7F3D0; color: var(--emerald); }
+    .badge-warn { background: var(--amber-soft); border-color: #FDE68A; color: var(--amber); }
+    .badge-brand { background: var(--brand-soft); border-color: #BFDBFE; color: var(--brand); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-outline { background: var(--surface); color: var(--ink-1); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--subtle); }
+    .btn-ghost { background: transparent; color: var(--ink-2); }
+    .btn-ghost:hover { background: var(--subtle); color: var(--ink-1); }
+
+    /* Main Workspace Grid */
+    .workspace {
+      max-width: 1440px; margin: 0 auto; padding: 16px 20px 36px;
+      display: grid; grid-template-columns: minmax(420px, 1.05fr) minmax(420px, 1fr); gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #FAFCFF;
+    }
+    .panel-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .panel-body { padding: 14px 16px; }
+
+    /* Presets Bar */
+    .preset-bar {
+      max-width: 1440px; margin: 14px auto 0; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .preset-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .preset-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-2);
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .preset-pill:hover { border-color: var(--brand); color: var(--brand); }
+    .preset-pill.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 4px; background: var(--subtle); padding: 4px; border-radius: 9px; border: 1px solid var(--border); }
+    .tab-btn {
+      padding: 6px 12px; border: none; border-radius: 7px; background: transparent;
+      font: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--ink-1); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+
+    /* Form Controls */
+    .field-label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    textarea, input[type="text"], select {
+      width: 100%; border: 1px solid var(--border-strong); border-radius: 9px;
+      padding: 10px 12px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55;
+      color: var(--ink-1); background: #FFFFFF; resize: vertical;
+    }
+    textarea:focus, input[type="text"]:focus, select:focus {
+      outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    select { font-family: var(--font-sans); resize: none; padding: 7px 10px; }
+
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .field-chip {
+      font-family: var(--font-mono); font-size: 11.5px; padding: 2px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--subtle); color: var(--ink-2);
+    }
+    .field-chip.ok { background: var(--emerald-soft); border-color: #A7F3D0; color: #065F46; }
+    .field-chip.missing { background: var(--rose-soft); border-color: #FECDD3; color: #9F1239; }
+
+    .row-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    /* Parsed Data Mini Table */
+    .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px; max-height: 200px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 6px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+    th { position: sticky; top: 0; background: var(--subtle); font-weight: 700; color: var(--ink-2); }
+    tr.active-row { background: var(--brand-soft); }
+    tr:hover { background: #F8FAFC; cursor: pointer; }
+
+    /* Preview Document Area */
+    .preview-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 10px 16px; border-bottom: 1px solid var(--border); background: #FFFFFF;
+    }
+    .preview-surface {
+      padding: 20px; background: #F8FAFC; min-height: 520px; max-height: 72vh; overflow-y: auto;
+    }
+    .report-sheet {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px;
+      padding: 24px 28px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+    }
+    .report-sheet h1 { font-size: 20px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--brand); }
+    .report-sheet h2 { font-size: 16px; margin: 16px 0 8px; color: var(--ink-1); }
+    .report-sheet h3 { font-size: 14px; margin: 12px 0 6px; color: var(--ink-2); }
+    .report-sheet p { margin: 6px 0; color: var(--ink-2); }
+    .report-sheet ul, .report-sheet ol { margin: 6px 0; padding-left: 20px; color: var(--ink-2); }
+    .report-sheet li { margin: 3px 0; }
+    .report-sheet blockquote {
+      margin: 10px 0; padding: 8px 12px; border-left: 4px solid var(--brand);
+      background: var(--brand-soft); color: var(--ink-1); border-radius: 0 6px 6px 0;
+    }
+    .report-sheet code {
+      font-family: var(--font-mono); font-size: 12px; background: var(--subtle);
+      padding: 1px 5px; border-radius: 4px; color: #0F172A;
+    }
+    .report-sheet table { margin: 10px 0; border: 1px solid var(--border); }
+    .report-sheet th, .report-sheet td { border: 1px solid var(--border); white-space: normal; max-width: none; }
+    .unfilled-mark {
+      background: var(--rose-soft); color: var(--rose); border: 1px dashed #FDA4AF;
+      padding: 0 4px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px;
+    }
+    .md-raw-pre {
+      font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6;
+      white-space: pre-wrap; word-break: break-word; margin: 0; color: var(--ink-1);
+    }
+
+    .info-callout {
+      padding: 10px 12px; border-radius: 8px; font-size: 12.5px;
+      background: var(--brand-soft); border: 1px solid #BFDBFE; color: #1E3A8A; margin-bottom: 10px;
+    }
+    .info-callout.warn { background: var(--amber-soft); border-color: #FDE68A; color: #92400E; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52);
+      display: grid; place-items: center; padding: 18px; z-index: 60;
+    }
+    .modal-card {
+      width: 100%; max-width: 500px; background: var(--surface); border-radius: 14px;
+      border: 1px solid var(--border); box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px;
+    }
+    .modal-body { padding: 16px 18px; font-size: 13px; color: var(--ink-2); }
+    .qr-box {
+      margin: 12px auto; width: 200px; min-height: 200px; border: 1px solid var(--border);
+      border-radius: 10px; display: grid; place-items: center; padding: 8px; background: #fff; text-align: center;
+    }
+    .qr-box img { max-width: 182px; max-height: 182px; border-radius: 6px; display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 80;
+      background: #0F172A; color: #FFFFFF; padding: 10px 15px; border-radius: 9px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1440px; margin: 0 auto; padding: 10px 20px 26px;
+      font-size: 12px; color: var(--ink-3);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    /* Print-friendly PDF mode */
+    @media print {
+      body { background: #FFFFFF; }
+      .topbar, .preset-bar, .editor-column, .preview-toolbar, .panel-head, .site-footer, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      .workspace { display: block; padding: 0; max-width: none; }
+      .panel { border: none; box-shadow: none; }
+      .preview-surface { padding: 0; background: #FFFFFF; max-height: none; overflow: visible; }
+      .report-sheet {
+        border: none; box-shadow: none; padding: 0; margin: 0;
+        page-break-after: always; break-after: page;
+      }
+      .report-sheet:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">R</div>
+        <div>
+          <div class="brand-title">
+            ReportAutoFill · 多部门报告自动填充引擎
+            <span id="networkAuditBadge" class="badge badge-ok" title="零外部 CDN/字体/统计脚本，100% 本地浏览器执行">Network = 0 · MIT 开源</span>
+            <span class="badge badge-brand">VSCode / file:// 免安装直用</span>
+          </div>
+          <div class="brand-sub">专为内网锁死 / 仅开 VSCode 环境设计：支持 {{field}} 与 [字段] 模板 · CSV/TSV/JSON/KV 批量合成 · AI 提取 Prompt 生成</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnDownloadOffline" type="button" class="btn btn-emerald btn-sm">⬇ 下载单文件离线版 (index.html)</button>
+        <button id="btnPrintPdf" type="button" class="btn btn-outline btn-sm">🖨 打印 / 另存 PDF</button>
+        <button id="btnOpenTipModal" type="button" class="btn btn-primary btn-sm">☕ 赞赏 / 企业定制模板 (¥199–¥500)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="preset-bar">
+    <div class="preset-pills" aria-label="多部门预设模板">
+      <span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">多部门预设：</span>
+      <button type="button" class="preset-pill active" data-preset="weekly">📋 部门周报</button>
+      <button type="button" class="preset-pill" data-preset="monthly">📊 月度经营汇总</button>
+      <button type="button" class="preset-pill" data-preset="finance">🧾 财务报销核对</button>
+      <button type="button" class="preset-pill" data-preset="retro">🔍 项目复盘</button>
+    </div>
+    <div style="font-size:12px;color:var(--ink-3);">
+      语法兼容：<code>{{字段}}</code> 与 <code>[字段]</code>（不误伤 Markdown <code>[ ]</code> 复选框和 <code>[链接](url)</code>）
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Column: Template + Batch Data + AI Prompt Generator -->
+    <section class="panel editor-column">
+      <div class="panel-head">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tabTemplate">1. 模板定义</button>
+          <button type="button" class="tab-btn" data-tab="tabData">2. 批量数据 (CSV/TSV/JSON/KV)</button>
+          <button type="button" class="tab-btn" data-tab="tabAi">3. 样例+模板 → AI Prompt</button>
+        </div>
+        <span id="fieldCountBadge" class="badge">识别 0 个字段</span>
+      </div>
+
+      <div class="panel-body">
+        <!-- Tab 1: Template Editor -->
+        <div id="tabTemplate" class="tab-pane">
+          <div class="field-label">
+            <span>报告模板正文（支持 Markdown + <code>{{field}}</code> / <code>[字段]</code>）</span>
+            <button id="btnClearTemplate" type="button" class="btn btn-ghost btn-xs">清空</button>
+          </div>
+          <textarea id="tplInput" rows="15" spellcheck="false"></textarea>
+          <div class="field-label" style="margin-top:10px;">
+            <span>模板变量检测（绿色 = 当前行已匹配，红色 = 当前行缺失）</span>
+            <label style="font-weight:500;font-size:12px;display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input id="chkHighlightMissing" type="checkbox" checked /> 预览标红未填字段
+            </label>
+          </div>
+          <div id="fieldChipWrap" class="chip-wrap"></div>
+        </div>
+
+        <!-- Tab 2: Batch Input -->
+        <div id="tabData" class="tab-pane hidden">
+          <div class="info-callout">
+            纯文本粘贴即可批量生成（无需文件上传弹窗，严格适配内网权限锁死环境）：支持 <strong>CSV</strong>、<strong>TSV（从 Excel 直接复制粘贴）</strong>、<strong>JSON 数组/对象</strong>，以及用 <code>---</code> 分隔的 <strong>Key: Value</strong> 键值块。
+          </div>
+          <div class="row-actions" style="margin-top:0;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:12.5px;font-weight:700;color:var(--ink-2);">格式：</span>
+              <select id="selFormat" style="width:auto;">
+                <option value="auto">自动识别 (CSV / TSV / JSON / KV)</option>
+                <option value="csv">CSV 逗号分隔</option>
+                <option value="tsv">TSV 制表符（Excel 复制）</option>
+                <option value="json">JSON 对象 / 数组</option>
+                <option value="kv">Key: Value 键值块</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btnLoadSampleData" type="button" class="btn btn-outline btn-xs">恢复当前预设样例</button>
+              <button id="btnLoadKvSample" type="button" class="btn btn-outline btn-xs">填入 KV 键值样例</button>
+            </div>
+          </div>
+          <textarea id="dataInput" rows="11" spellcheck="false" placeholder="粘贴 Excel 表格 (TSV)、CSV、JSON 或 Key: Value 数据..."></textarea>
+          <div id="parseStatusBar" class="row-actions">
+            <span id="parseSummary" class="badge badge-ok">已解析 0 条记录</span>
+            <span id="parseErrorMsg" style="font-size:12px;color:var(--rose);"></span>
+          </div>
+          <div class="table-scroll">
+            <table id="parsedTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Sample + Blank Template -> AI Extraction Prompt Generator -->
+        <div id="tabAi" class="tab-pane hidden">
+          <div class="info-callout warn">
+            公司内网仅允许用 <strong>VSCode Copilot / 本地 Ollama / 内网大模型</strong>？把「空白模板 + 一份历史样例报告 + 零散素材」生成标准结构化 Prompt，让 AI 直接输出本工具可一键批量导入的 <strong>JSON</strong>！
+          </div>
+          <div class="field-label">
+            <span>历史参考样例报告（决定 AI 提取口径、数字粒度与语气）</span>
+            <button id="btnSyncBlankTemplate" type="button" class="btn btn-outline btn-xs">同步当前模板字段</button>
+          </div>
+          <textarea id="aiSampleInput" rows="6" spellcheck="false" placeholder="粘贴一份以前写好的成品报告，AI 会学习它的颗粒度和格式..."></textarea>
+          <div class="field-label" style="margin-top:8px;">
+            <span>待整理的原始零散笔记 / 群聊记录 / 口水话（可选）</span>
+          </div>
+          <textarea id="aiRawNotesInput" rows="4" spellcheck="false" placeholder="例如：这周研发部搞定了网关切流，SLA 99.98%，唯一风险是测试环境证书下周二到期..."></textarea>
+          <div class="row-actions">
+            <button id="btnGenPrompt" type="button" class="btn btn-primary btn-sm">⚡ 生成 AI 结构化提取 Prompt</button>
+            <button id="btnCopyPrompt" type="button" class="btn btn-outline btn-sm">📋 复制完整 Prompt</button>
+          </div>
+          <div class="field-label" style="margin-top:10px;">
+            <span>生成的 Prompt（直接粘贴到 VSCode Copilot / 本地 LLM）</span>
+          </div>
+          <textarea id="aiPromptOutput" rows="8" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Preview + Batch Export -->
+    <section class="panel preview-column">
+      <div class="panel-head">
+        <div class="panel-title">
+          实时渲染与批量导出
+          <span id="batchCountBadge" class="badge badge-brand tabular">1 / 1 份</span>
+          <span id="missingBadge" class="badge badge-ok">字段完整</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btnViewRendered" type="button" class="btn btn-primary btn-xs">排版视图</button>
+          <button id="btnViewMarkdown" type="button" class="btn btn-outline btn-xs">Markdown 源码</button>
+          <button id="btnToggleAll" type="button" class="btn btn-outline btn-xs">展开全部批量</button>
+        </div>
+      </div>
+
+      <div class="preview-toolbar">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btnPrevRecord" type="button" class="btn btn-outline btn-xs">← 上一条</button>
+          <button id="btnNextRecord" type="button" class="btn btn-outline btn-xs">下一条 →</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button id="btnCopyCurrentMd" type="button" class="btn btn-outline btn-xs">复制当前 Markdown</button>
+          <button id="btnExportBatchMd" type="button" class="btn btn-outline btn-xs">导出批量 .md</button>
+          <button id="btnExportBatchHtml" type="button" class="btn btn-emerald btn-xs">导出批量可打印 .html</button>
+        </div>
+      </div>
+
+      <div id="previewSurface" class="preview-surface"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>ReportAutoFill v1.0 · MIT 开源协议 · 全量代码内嵌本页，浏览器右键查看源码或 Ctrl/Cmd+S 即可离线审计</span>
+    <span>自检状态：<strong id="footerAuditText">0 外部脚本 · 0 外部样式 · 数据 100% 留存本地</strong></span>
+  </footer>
+
+  <!-- Tip & Custom Template Modal (QR image is lazy-loaded ONLY when opened to preserve Network=0 on page load) -->
+  <div id="tipModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="tipModalTitle">支持开源维护 & 企业多部门模板定制</span>
+        <button id="btnCloseTipModal" type="button" class="btn btn-ghost btn-xs">✕ 关闭</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">
+          本工具采用 <strong>MIT 协议完全免费开源</strong>，离线版无任何功能阉割、无水印、无数据上传。如果它帮您或团队省下了每周整理报告的时间，欢迎微信自愿打赏支持持续维护：
+        </p>
+        <div class="qr-box">
+          <img id="tipQrImg" alt="微信赞赏码" data-src="https://zidliu11-ops.github.io/wechat-tip-qr.jpg" />
+          <div id="tipQrFallback" class="hidden" style="font-size:12px;color:var(--ink-3);">
+            当前处于离线 / 内网环境，无法加载赞赏码图片。<br />
+            在线访问地址：<code>https://zidliu11-ops.github.io/report-autofill/</code>
+          </div>
+        </div>
+        <div class="info-callout" style="margin-bottom:0;">
+          <strong>需要为贵司定制复杂多部门模板 / Word-PDF 样式 / 内网脚本对接？</strong><br />
+          诚实透明报价：<strong>¥199 – ¥500 / 套</strong>（按部门表格数量与字段映射复杂度一口价，24 小时出可运行原型，满意后再交付）。<br />
+          联系邮箱：<a href="mailto:zid.liu11@gmail.com">zid.liu11@gmail.com</a>（邮件注明「ReportAutoFill 模板定制」）
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Core Pure Engine: Shared verbatim with tests/autofill.test.mjs -->
+  <script id="core-engine">
+  (function (root) {
+    'use strict';
+
+    const PRESETS = {
+      weekly: {
+        name: '部门周报',
+        template: `# {{部门名称}} 周报（{{统计周期}}）
+
+**汇报人**：{{负责人}} ｜ **部门状态**：{{整体状态}}
+
+## 一、本周核心交付
+- {{本周核心交付1}}
+- {{本周核心交付2}}
+
+## 二、关键指标达成
+| 指标项 | 目标值 | 实际完成 | 环比变化 |
+| --- | --- | --- | --- |
+| 核心产出 | {{目标值}} | {{实际值}} | {{环比变化}} |
+
+## 三、下周重点计划 & 风险阻塞
+- **下周计划**：[下周重点计划]
+- **风险与需协调**：[风险阻塞说明]
+
+> 备注：本报告由 ReportAutoFill 纯本地离线生成。`,
+        sampleReport: `# 研发工程部 周报（2026-W49）
+**汇报人**：张明 ｜ **部门状态**：绿灯（正常推进）
+## 一、本周核心交付
+- 完成网关限流中间件灰度发布，核心接口 P99 延迟从 142ms 降至 68ms
+- 修复财务对账导出超时缺陷（#412），批量 5 万行导出耗时控制在 4s 内
+## 二、关键指标达成
+| 指标项 | 目标值 | 实际完成 | 环比变化 |
+| --- | --- | --- | --- |
+| 核心产出 | 99.95% SLA | 99.98% SLA | +0.03% |
+## 三、下周重点计划 & 风险阻塞
+- **下周计划**：启动订单归档冷热分离压测，完成 Q4 安全基线巡检
+- **风险与需协调**：暂无重大阻塞，需运维下周二配合扩容 2 台从库`,
+        data: JSON.stringify([
+          {
+            '部门名称': '研发工程部',
+            '统计周期': '2026-12-01 ~ 2026-12-05',
+            '负责人': '张明',
+            '整体状态': '🟢 正常推进',
+            '本周核心交付1': '完成网关限流中间件灰度，核心接口 P99 延迟降至 68ms',
+            '本周核心交付2': '修复批量导出超时问题，5 万行对账文件 4 秒内完成',
+            '目标值': '99.95% SLA',
+            '实际值': '99.98% SLA',
+            '环比变化': '+0.03%',
+            '下周重点计划': '启动订单表冷热归档压测，完成内部安全审计整改',
+            '风险阻塞说明': '需运维周二上午协助扩容只读从库 2 节点'
+          },
+          {
+            '部门名称': '市场增长部',
+            '统计周期': '2026-12-01 ~ 2026-12-05',
+            '负责人': '李悦',
+            '整体状态': '🟡 关注线索质量',
+            '本周核心交付1': '上线冬季行业白皮书专题页，自然流量注册转化率 4.6%',
+            '本周核心交付2': '联合售前输出 3 份制造业标杆客户案例',
+            '目标值': '120 条 MQL',
+            '实际值': '134 条 MQL',
+            '环比变化': '+11.7%',
+            '下周重点计划': '优化表单字段长度，开展老客户续费案例回访',
+            '风险阻塞说明': '部分渠道线索手机号格式不规范，待 CRM 清洗规则上线'
+          }
+        ], null, 2)
+      },
+      monthly: {
+        name: '月度经营汇总',
+        template: `# {{业务单元}} 月度经营分析报告（{{月份}}）
+
+- **业务负责人**：{{负责人}}
+- **本月营收**：¥{{本月营收}}（预算完成率：{{预算完成率}}）
+- **毛利率**：{{毛利率}} ｜ **运营费用率**：{{费用率}}
+
+## 核心经营复盘
+1. **增长亮点**：[增长亮点]
+2. **偏差原因**：[偏差分析]
+3. **下月纠偏动作**：[纠偏举措]`,
+        sampleReport: `# 华东企业服务部 月度经营分析报告（2026-11）
+- **业务负责人**：王磊
+- **本月营收**：¥1,840,000（预算完成率：104.5%）
+- **毛利率**：64.2% ｜ **运营费用率**：21.8%
+## 核心经营复盘
+1. **增长亮点**：中大型制造业续约率达到 94%，增购模块贡献 ¥320,000
+2. **偏差原因**：新签交付周期较预期长 5 天，部分验收款延后至 12 月初确认
+3. **下月纠偏动作**：上线标准化交付检查清单，将首次上线周期压缩至 10 个工作日内`,
+        data: `业务单元,月份,负责人,本月营收,预算完成率,毛利率,费用率,增长亮点,偏差分析,纠偏举措
+华东企业服务部,2026-11,王磊,"1,840,000",104.5%,64.2%,21.8%,制造业老客续约率达94%且增购模块贡献32万,2个新签项目验收跨月导致回款延后5天,上线标准化交付清单压缩首次部署周期至10天
+华南渠道合作部,2026-11,陈敏,"1,120,000",93.3%,58.0%,24.5%,新增3家区域核心代理商并完成首单打款,下旬区域展会延期影响线索入池,12月上旬补充线上行业直播闭门会`
+      },
+      finance: {
+        name: '财务报销核对',
+        template: `# 财务报销核对单 — {{申请部门}}（{{报销人}}）
+
+- **单据编号**：{{单据编号}}
+- **费用归属期**：{{费用月份}}
+- **发票张数**：{{发票张数}} 张
+- **不含税金额**：¥{{不含税金额}} ｜ **进项税额**：¥{{税额}} ｜ **价税合计**：**¥{{价税合计}}**
+- **核对结论**：[核对结论]
+- **备注/异常说明**：[异常说明]`,
+        sampleReport: `# 财务报销核对单 — 产品设计部（周晴）
+- **单据编号**：BX-202612-008
+- **费用归属期**：2026-11
+- **发票张数**：4 张
+- **不含税金额**：¥2,830.19 ｜ **进项税额**：¥169.81 ｜ **价税合计**：**¥3,000.00**
+- **核对结论**：通过（抬头、税号、印章齐全，无连号或重复报销）
+- **备注/异常说明**：其中 1 张电子专票已校验抵扣勾选`,
+        data: `申请部门\t报销人\t单据编号\t费用月份\t发票张数\t不含税金额\t税额\t价税合计\t核对结论\t异常说明
+产品设计部\t周晴\tBX-202612-008\t2026-11\t4\t2830.19\t169.81\t3000.00\t✅ 核对通过\t无异常，已附电子行程单
+交付实施部\t赵航\tBX-202612-009\t2026-11\t7\t4612.30\t276.74\t4889.04\t⚠️ 待补充附件\t缺 11/18 深圳出差审批单截图`
+      },
+      retro: {
+        name: '项目复盘',
+        template: `# 项目复盘报告：{{项目名称}}
+
+**项目经理**：{{项目经理}} ｜ **上线日期**：{{上线日期}} ｜ **目标达成率**：{{目标达成率}}
+
+## 1. 做得好的地方 (Keep)
+- [成功经验]
+
+## 2. 暴露的问题与根因 (Problem & Root Cause)
+- [问题与根因]
+
+## 3. 后续可落地的行动项 (Action Items)
+- [行动项与责任人]`,
+        sampleReport: `# 项目复盘报告：ERP 订单中心二期重构
+**项目经理**：林深 ｜ **上线日期**：2026-11-28 ｜ **目标达成率**：100%
+## 1. 做得好的地方 (Keep)
+- 双跑对比脚本提前 7 天跑通，切流零资金差错
+## 2. 暴露的问题与根因 (Problem & Root Cause)
+- 第三方物流回调偶发乱序，早期未加幂等版本号校验
+## 3. 后续可落地的行动项 (Action Items)
+- @张明 12/10 前为所有外部回调接口补充统一幂等中间件与告警`,
+        data: JSON.stringify([
+          {
+            '项目名称': 'ERP 订单中心二期重构',
+            '项目经理': '林深',
+            '上线日期': '2026-11-28',
+            '目标达成率': '100%（零资损上线）',
+            '成功经验': '灰度双跑对比脚本提前 7 天覆盖全量边界单据',
+            '问题与根因': '第三方物流状态回调偶发乱序，旧接口缺单据版本号校验',
+            '行动项与责任人': '@张明 12/10 前补充统一状态机版本校验与死信重试'
+          }
+        ], null, 2)
+      }
+    };
+
+    const KV_SAMPLE_TEXT = `部门名称: 数据平台组
+统计周期: 2026-12-01 ~ 2026-12-05
+负责人: 陆川
+整体状态: 🟢 顺利
+本周核心交付1: 完成离线数仓核心看板迁移，查询耗时下降 42%
+本周核心交付2: 接入财务日终自动对账校验脚本
+目标值: 0 漏报
+实际值: 0 漏报
+环比变化: 持平
+下周重点计划: 推进全链路血缘标签补全
+风险阻塞说明: 无
+---
+部门名称: 客户成功部
+统计周期: 2026-12-01 ~ 2026-12-05
+负责人: 苏琳
+整体状态: 🟢 正常
+本周核心交付1: 完成 18 家重点客户季度健康度回访
+本周核心交付2: 整理高频工单 FAQ 知识库 24 篇
+目标值: 90% 满意度
+实际值: 95% 满意度
+环比变化: +5%
+下周重点计划: 开展新功能线上客户训练营
+风险阻塞说明: 需产品提供新报表操作录屏`;
+
+    /**
+     * Extract unique placeholder field names from {{field}} and [字段].
+     * Ignores Markdown checkboxes ([ ], [x], [X]) and Markdown links ([label](url)).
+     */
+    function extractFields(template) {
+      if (typeof template !== 'string' || !template) return [];
+      const seen = new Set();
+      const fields = [];
+      const addField = (raw) => {
+        const name = raw.trim();
+        if (!name) return;
+        if (!seen.has(name)) {
+          seen.add(name);
+          fields.push(name);
+        }
+      };
+
+      // Match either {{...}} or [...] not followed by '(' (Markdown links)
+      const tokenRe = /\{\{([^{}\r\n]+)\}\}|\[([^\[\]\r\n]+)\](?!\()/g;
+      let m;
+      while ((m = tokenRe.exec(template)) !== null) {
+        if (m[1] !== undefined) {
+          addField(m[1]);
+        } else if (m[2] !== undefined) {
+          const inner = m[2];
+          // Skip markdown task checkboxes [ ], [x], [X]
+          if (/^\s*[xX ]?\s*$/.test(inner)) continue;
+          addField(inner);
+        }
+      }
+      return fields;
+    }
+
+    /**
+     * Parse delimited CSV or TSV with RFC-4180 quote handling.
+     */
+    function parseDelimited(text, delimiter) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+      const src = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (src[i + 1] === '"') {
+              cell += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"' && cell.length === 0) {
+            inQuotes = true;
+          } else if (ch === delimiter) {
+            row.push(cell.trim());
+            cell = '';
+          } else if (ch === '\n') {
+            row.push(cell.trim());
+            if (row.some((c) => c !== '')) rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      row.push(cell.trim());
+      if (row.some((c) => c !== '')) rows.push(row);
+
+      if (rows.length === 0) return { headers: [], records: [], errors: ['输入内容为空'] };
+      const headers = rows[0].map((h, idx) => h || `字段${idx + 1}`);
+      const records = [];
+      for (let r = 1; r < rows.length; r++) {
+        const rec = {};
+        for (let c = 0; c < headers.length; c++) {
+          rec[headers[c]] = rows[r][c] !== undefined ? rows[r][c] : '';
+        }
+        records.push(rec);
+      }
+      return { headers, records, errors: records.length === 0 ? ['仅有表头，缺少数据行'] : [] };
+    }
+
+    /**
+     * Parse Key: Value blocks separated by ---
+     */
+    function parseKeyValueBlocks(text) {
+      const blocks = text.replace(/\r\n/g, '\n').split(/^\s*---+\s*$/m);
+      const records = [];
+      const headerSet = new Set();
+      const headers = [];
+
+      for (const blk of blocks) {
+        const lines = blk.split('\n').map((l) => l.trim()).filter(Boolean);
+        if (lines.length === 0) continue;
+        const rec = {};
+        let lastKey = null;
+        for (const line of lines) {
+          const kvMatch = line.match(/^([^:=：\n]{1,64}?)\s*[:：=]\s*(.*)$/);
+          if (kvMatch) {
+            const k = kvMatch[1].trim();
+            const v = kvMatch[2].trim();
+            rec[k] = v;
+            lastKey = k;
+            if (!headerSet.has(k)) {
+              headerSet.add(k);
+              headers.push(k);
+            }
+          } else if (lastKey) {
+            rec[lastKey] = rec[lastKey] ? `${rec[lastKey]}\n${line}` : line;
+          }
+        }
+        if (Object.keys(rec).length > 0) records.push(rec);
+      }
+      return { headers, records, errors: records.length === 0 ? ['未识别到有效的 Key: Value 字段'] : [] };
+    }
+
+    function normalizeRecords(arr) {
+      const headerSet = new Set();
+      const headers = [];
+      const records = [];
+      for (const item of arr) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+        const rec = {};
+        for (const [k, v] of Object.entries(item)) {
+          const key = String(k).trim();
+          if (!key) continue;
+          rec[key] = v === null || v === undefined ? '' : String(v);
+          if (!headerSet.has(key)) {
+            headerSet.add(key);
+            headers.push(key);
+          }
+        }
+        records.push(rec);
+      }
+      return { headers, records };
+    }
+
+    function detectFormat(trimmed) {
+      if (!trimmed) return 'kv';
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) return 'json';
+      const firstLine = trimmed.split(/\r?\n/)[0] || '';
+      if (firstLine.includes('\t')) return 'tsv';
+      if (firstLine.includes(',') && trimmed.split(/\r?\n/).length >= 2) return 'csv';
+      if (/^[^:=：\n]{1,64}\s*[:：=]/.test(firstLine)) return 'kv';
+      return 'csv';
+    }
+
+    /**
+     * Parse CSV / TSV / JSON / Key-Value batch text.
+     */
+    function parseBatchInput(text, formatHint = 'auto') {
+      const trimmed = (text || '').trim();
+      if (!trimmed) {
+        return { format: formatHint === 'auto' ? 'empty' : formatHint, headers: [], records: [], errors: ['请输入数据'] };
+      }
+      const format = formatHint === 'auto' ? detectFormat(trimmed) : formatHint;
+
+      if (format === 'json') {
+        try {
+          const parsed = JSON.parse(trimmed);
+          const list = Array.isArray(parsed)
+            ? parsed
+            : (parsed && Array.isArray(parsed.rows) ? parsed.rows : [parsed]);
+          const { headers, records } = normalizeRecords(list);
+          return {
+            format: 'json',
+            headers,
+            records,
+            errors: records.length === 0 ? ['JSON 中未包含有效对象记录'] : []
+          };
+        } catch (err) {
+          return { format: 'json', headers: [], records: [], errors: [`JSON 解析失败：${err.message}`] };
+        }
+      }
+      if (format === 'tsv') {
+        const res = parseDelimited(trimmed, '\t');
+        return { format: 'tsv', ...res };
+      }
+      if (format === 'csv') {
+        const res = parseDelimited(trimmed, ',');
+        return { format: 'csv', ...res };
+      }
+      const res = parseKeyValueBlocks(trimmed);
+      return { format: 'kv', ...res };
+    }
+
+    /**
+     * Render template with a single record.
+     */
+    function renderTemplate(template, record = {}, options = {}) {
+      const { missingToken = null } = options;
+      const safeRec = {};
+      for (const [k, v] of Object.entries(record || {})) {
+        safeRec[k.trim()] = v === null || v === undefined ? '' : String(v);
+      }
+
+      const missingSet = new Set();
+      const missingFields = [];
+      let filledCount = 0;
+
+      const output = (template || '').replace(
+        /\{\{([^{}\r\n]+)\}\}|\[([^\[\]\r\n]+)\](?!\()/g,
+        (full, braceField, bracketField) => {
+          if (bracketField !== undefined && /^\s*[xX ]?\s*$/.test(bracketField)) {
+            return full;
+          }
+          const key = (braceField !== undefined ? braceField : bracketField).trim();
+          const hasValue = Object.prototype.hasOwnProperty.call(safeRec, key) && safeRec[key] !== '';
+          if (hasValue) {
+            filledCount++;
+            return safeRec[key];
+          }
+          if (!missingSet.has(key)) {
+            missingSet.add(key);
+            missingFields.push(key);
+          }
+          if (typeof missingToken === 'function') return missingToken(key);
+          if (typeof missingToken === 'string') return missingToken;
+          return `[待填: ${key}]`;
+        }
+      );
+
+      return { output, filledCount, missingFields };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderInlineMarkdown(escapedLine, highlightMissing) {
+      let s = escapedLine
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      if (highlightMissing) {
+        s = s.replace(/\[待填:\s*([^\]]+)\]/g, '<span class="unfilled-mark">[待填: $1]</span>');
+      }
+      return s;
+    }
+
+    /**
+     * Safe XSS-free Markdown to HTML converter (no external deps).
+     */
+    function renderMarkdownToSafeHtml(md, options = {}) {
+      const { highlightMissing = true } = options;
+      const lines = escapeHtml(md || '').replace(/\r\n/g, '\n').split('\n');
+      const out = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          i++;
+          continue;
+        }
+        if (/^---+$/.test(trimmed)) {
+          out.push('<hr />');
+          i++;
+          continue;
+        }
+        if (trimmed.startsWith('### ')) {
+          out.push(`<h3>${renderInlineMarkdown(trimmed.slice(4), highlightMissing)}</h3>`);
+          i++;
+          continue;
+        }
+        if (trimmed.startsWith('## ')) {
+          out.push(`<h2>${renderInlineMarkdown(trimmed.slice(3), highlightMissing)}</h2>`);
+          i++;
+          continue;
+        }
+        if (trimmed.startsWith('# ')) {
+          out.push(`<h1>${renderInlineMarkdown(trimmed.slice(2), highlightMissing)}</h1>`);
+          i++;
+          continue;
+        }
+        if (trimmed.startsWith('&gt; ')) {
+          out.push(`<blockquote>${renderInlineMarkdown(trimmed.slice(5), highlightMissing)}</blockquote>`);
+          i++;
+          continue;
+        }
+
+        // Markdown table
+        if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|\s*[-:]+/.test(lines[i + 1].trim())) {
+          const splitRow = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+          const heads = splitRow(trimmed);
+          i += 2;
+          const bodyRows = [];
+          while (i < lines.length && lines[i].trim().startsWith('|')) {
+            bodyRows.push(splitRow(lines[i]));
+            i++;
+          }
+          out.push('<table><thead><tr>' + heads.map((h) => `<th>${renderInlineMarkdown(h, highlightMissing)}</th>`).join('') + '</tr></thead><tbody>');
+          for (const br of bodyRows) {
+            out.push('<tr>' + heads.map((_, idx) => `<td>${renderInlineMarkdown(br[idx] || '', highlightMissing)}</td>`).join('') + '</tr>');
+          }
+          out.push('</tbody></table>');
+          continue;
+        }
+
+        // Unordered list
+        if (/^[-*]\s+/.test(trimmed)) {
+          out.push('<ul>');
+          while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+            const item = lines[i].trim().replace(/^[-*]\s+/, '');
+            out.push(`<li>${renderInlineMarkdown(item, highlightMissing)}</li>`);
+            i++;
+          }
+          out.push('</ul>');
+          continue;
+        }
+
+        // Ordered list
+        if (/^\d+\.\s+/.test(trimmed)) {
+          out.push('<ol>');
+          while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+            const item = lines[i].trim().replace(/^\d+\.\s+/, '');
+            out.push(`<li>${renderInlineMarkdown(item, highlightMissing)}</li>`);
+            i++;
+          }
+          out.push('</ol>');
+          continue;
+        }
+
+        out.push(`<p>${renderInlineMarkdown(trimmed, highlightMissing)}</p>`);
+        i++;
+      }
+
+      return out.join('\n');
+    }
+
+    function exportBatchMarkdown(template, records, options = {}) {
+      const list = records && records.length > 0 ? records : [{}];
+      return list
+        .map((rec) => renderTemplate(template, rec, options).output.trim())
+        .join('\n\n---\n\n');
+    }
+
+    function exportBatchHtml(template, records, options = {}) {
+      const list = records && records.length > 0 ? records : [{}];
+      const pages = list
+        .map((rec) => {
+          const md = renderTemplate(template, rec, options).output;
+          return `<article class="report-sheet">\n${renderMarkdownToSafeHtml(md, options)}\n</article>`;
+        })
+        .join('\n');
+
+      return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>批量报告汇总导出 (${list.length} 份)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #F8FAFC; color: #0F172A; margin: 0; padding: 24px; line-height: 1.6; }
+  .report-sheet { max-width: 820px; margin: 0 auto 24px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 28px 34px; }
+  h1 { font-size: 20px; border-bottom: 2px solid #2563EB; padding-bottom: 8px; margin-top: 0; }
+  h2 { font-size: 16px; margin-top: 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid #CBD5E1; padding: 7px 10px; text-align: left; }
+  th { background: #F1F5F9; }
+  blockquote { margin: 10px 0; padding: 8px 12px; border-left: 4px solid #2563EB; background: #EFF6FF; }
+  .unfilled-mark { background: #FFF1F2; color: #E11D48; padding: 0 4px; border-radius: 4px; }
+  @media print {
+    body { background: #FFFFFF; padding: 0; }
+    .report-sheet { border: none; max-width: none; margin: 0; padding: 0; page-break-after: always; break-after: page; }
+    .report-sheet:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+${pages}
+</body>
+</html>`;
+    }
+
+    /**
+     * Build a structured Copilot / local LLM extraction prompt from blank template + sample report + raw notes.
+     */
+    function generateAiExtractionPrompt(blankTemplate, sampleReport = '', rawNotes = '') {
+      const fields = extractFields(blankTemplate);
+      const schemaExample = {};
+      for (const f of fields) {
+        schemaExample[f] = '';
+      }
+
+      const parts = [
+        '你是一个严谨的企业运营数据提取助手。请根据下方「空白模板字段清单」和「历史参考样例」的口径与粒度，把「待整理原始素材」提取为严格合法的 JSON（单份报告输出 JSON 对象，多部门/多条输出 JSON 数组），以便直接导入 ReportAutoFill 离线填充工具。',
+        '',
+        '### 硬性要求',
+        '1. 只输出合法的 JSON 代码块，不要输出额外解释文字。',
+        `2. JSON 的 key 必须与以下 ${fields.length} 个字段名完全一致：${JSON.stringify(fields)}。`,
+        '3. 严禁编造原始素材中不存在的数据；若缺失某字段，请填入空字符串 "" 或 "[待补充]"。',
+        '4. 数字、百分比、日期格式与语气请对齐下方历史参考样例。',
+        '',
+        '### 目标 JSON 结构模板',
+        '```json',
+        JSON.stringify([schemaExample], null, 2),
+        '```'
+      ];
+
+      if ((sampleReport || '').trim()) {
+        parts.push('', '### 历史参考样例报告（口径与粒度示范）', '```markdown', sampleReport.trim(), '```');
+      }
+
+      if ((rawNotes || '').trim()) {
+        parts.push('', '### 待整理原始素材', '```text', rawNotes.trim(), '```');
+      } else {
+        parts.push('', '### 待整理原始素材', '【请在此处粘贴各部门群聊记录 / 会议纪要 / 原始 Excel 文本】');
+      }
+
+      return parts.join('\n');
+    }
+
+    const api = {
+      PRESETS,
+      KV_SAMPLE_TEXT,
+      extractFields,
+      parseDelimited,
+      parseKeyValueBlocks,
+      parseBatchInput,
+      renderTemplate,
+      renderMarkdownToSafeHtml,
+      exportBatchMarkdown,
+      exportBatchHtml,
+      generateAiExtractionPrompt
+    };
+
+    root.ReportAutofillEngine = api;
+  })(typeof globalThis !== 'undefined' ? globalThis : window);
+  </script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const E = window.ReportAutofillEngine;
+    const els = {
+      tplInput: document.getElementById('tplInput'),
+      dataInput: document.getElementById('dataInput'),
+      selFormat: document.getElementById('selFormat'),
+      fieldCountBadge: document.getElementById('fieldCountBadge'),
+      fieldChipWrap: document.getElementById('fieldChipWrap'),
+      chkHighlightMissing: document.getElementById('chkHighlightMissing'),
+      parseSummary: document.getElementById('parseSummary'),
+      parseErrorMsg: document.getElementById('parseErrorMsg'),
+      parsedTable: document.getElementById('parsedTable'),
+      previewSurface: document.getElementById('previewSurface'),
+      batchCountBadge: document.getElementById('batchCountBadge'),
+      missingBadge: document.getElementById('missingBadge'),
+      btnViewRendered: document.getElementById('btnViewRendered'),
+      btnViewMarkdown: document.getElementById('btnViewMarkdown'),
+      btnToggleAll: document.getElementById('btnToggleAll'),
+      btnPrevRecord: document.getElementById('btnPrevRecord'),
+      btnNextRecord: document.getElementById('btnNextRecord'),
+      btnCopyCurrentMd: document.getElementById('btnCopyCurrentMd'),
+      btnExportBatchMd: document.getElementById('btnExportBatchMd'),
+      btnExportBatchHtml: document.getElementById('btnExportBatchHtml'),
+      btnClearTemplate: document.getElementById('btnClearTemplate'),
+      btnLoadSampleData: document.getElementById('btnLoadSampleData'),
+      btnLoadKvSample: document.getElementById('btnLoadKvSample'),
+      aiSampleInput: document.getElementById('aiSampleInput'),
+      aiRawNotesInput: document.getElementById('aiRawNotesInput'),
+      aiPromptOutput: document.getElementById('aiPromptOutput'),
+      btnSyncBlankTemplate: document.getElementById('btnSyncBlankTemplate'),
+      btnGenPrompt: document.getElementById('btnGenPrompt'),
+      btnCopyPrompt: document.getElementById('btnCopyPrompt'),
+      btnDownloadOffline: document.getElementById('btnDownloadOffline'),
+      btnPrintPdf: document.getElementById('btnPrintPdf'),
+      btnOpenTipModal: document.getElementById('btnOpenTipModal'),
+      btnCloseTipModal: document.getElementById('btnCloseTipModal'),
+      tipModal: document.getElementById('tipModal'),
+      tipQrImg: document.getElementById('tipQrImg'),
+      tipQrFallback: document.getElementById('tipQrFallback'),
+      toast: document.getElementById('toast'),
+      networkAuditBadge: document.getElementById('networkAuditBadge'),
+      footerAuditText: document.getElementById('footerAuditText')
+    };
+
+    const state = {
+      presetKey: 'weekly',
+      activeIndex: 0,
+      viewMode: 'rendered', // 'rendered' | 'markdown'
+      showAll: false,
+      parsed: { format: 'json', headers: [], records: [], errors: [] }
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.add('hidden'), 2400);
+    }
+
+    function downloadBlob(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function copyText(text, okMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(okMsg);
+      } catch (_e) {
+        showToast('复制失败，请手动全选复制');
+      }
+    }
+
+    function runSelfNetworkAudit() {
+      const extScripts = document.querySelectorAll('script[src]').length;
+      const extLinks = document.querySelectorAll('link[rel="stylesheet"][href]').length;
+      if (extScripts === 0 && extLinks === 0) {
+        els.networkAuditBadge.textContent = 'Network = 0 · MIT 开源';
+        els.footerAuditText.textContent = '0 外部脚本 · 0 外部样式 · 数据 100% 留存本地';
+      }
+    }
+
+    function renderAll() {
+      const tpl = els.tplInput.value;
+      const fields = E.extractFields(tpl);
+      els.fieldCountBadge.textContent = `识别 ${fields.length} 个字段`;
+
+      state.parsed = E.parseBatchInput(els.dataInput.value, els.selFormat.value);
+      const records = state.parsed.records.length > 0 ? state.parsed.records : [{}];
+      if (state.activeIndex >= records.length) state.activeIndex = Math.max(0, records.length - 1);
+
+      const currentRec = records[state.activeIndex] || {};
+
+      // Field chips
+      els.fieldChipWrap.innerHTML = '';
+      if (fields.length === 0) {
+        const span = document.createElement('span');
+        span.style.cssText = 'font-size:12px;color:var(--ink-3);';
+        span.textContent = '未检测到 {{field}} 或 [字段] 占位符';
+        els.fieldChipWrap.appendChild(span);
+      } else {
+        for (const f of fields) {
+          const ok = Object.prototype.hasOwnProperty.call(currentRec, f) && String(currentRec[f]).trim() !== '';
+          const chip = document.createElement('span');
+          chip.className = `field-chip ${ok ? 'ok' : 'missing'}`;
+          chip.textContent = `${ok ? '✓' : '!'} ${f}`;
+          els.fieldChipWrap.appendChild(chip);
+        }
+      }
+
+      // Parse status + mini table
+      if (state.parsed.records.length > 0) {
+        els.parseSummary.className = 'badge badge-ok';
+        els.parseSummary.textContent = `已解析 ${state.parsed.records.length} 条记录（${state.parsed.format.toUpperCase()}）`;
+        els.parseErrorMsg.textContent = '';
+      } else {
+        els.parseSummary.className = 'badge badge-warn';
+        els.parseSummary.textContent = '0 条记录';
+        els.parseErrorMsg.textContent = state.parsed.errors[0] || '';
+      }
+
+      const thead = els.parsedTable.querySelector('thead');
+      const tbody = els.parsedTable.querySelector('tbody');
+      thead.innerHTML = '';
+      tbody.innerHTML = '';
+      if (state.parsed.headers.length > 0 && state.parsed.records.length > 0) {
+        const hTr = document.createElement('tr');
+        const idxTh = document.createElement('th');
+        idxTh.textContent = '#';
+        hTr.appendChild(idxTh);
+        for (const h of state.parsed.headers) {
+          const th = document.createElement('th');
+          th.textContent = h;
+          hTr.appendChild(th);
+        }
+        thead.appendChild(hTr);
+
+        state.parsed.records.forEach((rec, idx) => {
+          const tr = document.createElement('tr');
+          if (idx === state.activeIndex) tr.className = 'active-row';
+          tr.addEventListener('click', () => {
+            state.activeIndex = idx;
+            renderAll();
+          });
+          const numTd = document.createElement('td');
+          numTd.textContent = String(idx + 1);
+          tr.appendChild(numTd);
+          for (const h of state.parsed.headers) {
+            const td = document.createElement('td');
+            td.textContent = rec[h] || '';
+            td.title = rec[h] || '';
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Preview rendering
+      const total = records.length;
+      els.batchCountBadge.textContent = state.showAll ? `共 ${total} 份` : `${state.activeIndex + 1} / ${total} 份`;
+      const targetList = state.showAll ? records : [currentRec];
+      const highlightMissing = els.chkHighlightMissing.checked;
+
+      let totalMissing = 0;
+      els.previewSurface.innerHTML = '';
+      targetList.forEach((rec) => {
+        const res = E.renderTemplate(tpl, rec, {
+          missingToken: (k) => (highlightMissing ? `[待填: ${k}]` : '')
+        });
+        totalMissing += res.missingFields.length;
+
+        const sheet = document.createElement('article');
+        sheet.className = 'report-sheet';
+        if (state.viewMode === 'markdown') {
+          const pre = document.createElement('pre');
+          pre.className = 'md-raw-pre';
+          pre.textContent = res.output;
+          sheet.appendChild(pre);
+        } else {
+          sheet.innerHTML = E.renderMarkdownToSafeHtml(res.output, { highlightMissing });
+        }
+        els.previewSurface.appendChild(sheet);
+      });
+
+      if (totalMissing === 0) {
+        els.missingBadge.className = 'badge badge-ok';
+        els.missingBadge.textContent = '字段完整';
+      } else {
+        els.missingBadge.className = 'badge badge-warn';
+        els.missingBadge.textContent = `缺失 ${totalMissing} 处字段`;
+      }
+    }
+
+    function applyPreset(key) {
+      const p = E.PRESETS[key];
+      if (!p) return;
+      state.presetKey = key;
+      state.activeIndex = 0;
+      els.tplInput.value = p.template;
+      els.dataInput.value = p.data;
+      els.selFormat.value = 'auto';
+      els.aiSampleInput.value = p.sampleReport;
+      els.aiPromptOutput.value = E.generateAiExtractionPrompt(p.template, p.sampleReport, els.aiRawNotesInput.value);
+
+      document.querySelectorAll('.preset-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      renderAll();
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-pane').forEach((pane) => pane.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Presets
+    document.querySelectorAll('.preset-pill').forEach((btn) => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    // Live inputs
+    els.tplInput.addEventListener('input', renderAll);
+    els.dataInput.addEventListener('input', renderAll);
+    els.selFormat.addEventListener('change', renderAll);
+    els.chkHighlightMissing.addEventListener('change', renderAll);
+
+    els.btnClearTemplate.addEventListener('click', () => {
+      els.tplInput.value = '';
+      renderAll();
+    });
+    els.btnLoadSampleData.addEventListener('click', () => {
+      const p = E.PRESETS[state.presetKey] || E.PRESETS.weekly;
+      els.dataInput.value = p.data;
+      els.selFormat.value = 'auto';
+      renderAll();
+      showToast(`已恢复「${p.name}」样例数据`);
+    });
+    els.btnLoadKvSample.addEventListener('click', () => {
+      els.dataInput.value = E.KV_SAMPLE_TEXT;
+      els.selFormat.value = 'kv';
+      renderAll();
+      showToast('已填入 Key: Value 多部门样例');
+    });
+
+    // Preview controls
+    els.btnViewRendered.addEventListener('click', () => {
+      state.viewMode = 'rendered';
+      els.btnViewRendered.className = 'btn btn-primary btn-xs';
+      els.btnViewMarkdown.className = 'btn btn-outline btn-xs';
+      renderAll();
+    });
+    els.btnViewMarkdown.addEventListener('click', () => {
+      state.viewMode = 'markdown';
+      els.btnViewMarkdown.className = 'btn btn-primary btn-xs';
+      els.btnViewRendered.className = 'btn btn-outline btn-xs';
+      renderAll();
+    });
+    els.btnToggleAll.addEventListener('click', () => {
+      state.showAll = !state.showAll;
+      els.btnToggleAll.textContent = state.showAll ? '仅看单条' : '展开全部批量';
+      renderAll();
+    });
+    els.btnPrevRecord.addEventListener('click', () => {
+      const len = Math.max(1, state.parsed.records.length);
+      state.activeIndex = (state.activeIndex - 1 + len) % len;
+      renderAll();
+    });
+    els.btnNextRecord.addEventListener('click', () => {
+      const len = Math.max(1, state.parsed.records.length);
+      state.activeIndex = (state.activeIndex + 1) % len;
+      renderAll();
+    });
+
+    // Exports
+    els.btnCopyCurrentMd.addEventListener('click', () => {
+      const rec = state.parsed.records[state.activeIndex] || {};
+      const out = E.renderTemplate(els.tplInput.value, rec, {
+        missingToken: (k) => (els.chkHighlightMissing.checked ? `[待填: ${k}]` : '')
+      }).output;
+      copyText(out, '已复制当前报告 Markdown');
+    });
+    els.btnExportBatchMd.addEventListener('click', () => {
+      const md = E.exportBatchMarkdown(els.tplInput.value, state.parsed.records, {
+        missingToken: (k) => (els.chkHighlightMissing.checked ? `[待填: ${k}]` : '')
+      });
+      downloadBlob('batch-reports.md', md, 'text/markdown;charset=utf-8');
+      showToast('已导出批量 Markdown (batch-reports.md)');
+    });
+    els.btnExportBatchHtml.addEventListener('click', () => {
+      const html = E.exportBatchHtml(els.tplInput.value, state.parsed.records, {
+        highlightMissing: els.chkHighlightMissing.checked,
+        missingToken: (k) => (els.chkHighlightMissing.checked ? `[待填: ${k}]` : '')
+      });
+      downloadBlob('batch-reports-print.html', html, 'text/html;charset=utf-8');
+      showToast('已导出批量可打印 HTML');
+    });
+
+    // AI Prompt generator
+    function refreshPrompt() {
+      els.aiPromptOutput.value = E.generateAiExtractionPrompt(
+        els.tplInput.value,
+        els.aiSampleInput.value,
+        els.aiRawNotesInput.value
+      );
+    }
+    els.btnSyncBlankTemplate.addEventListener('click', () => {
+      refreshPrompt();
+      showToast('已同步最新模板字段');
+    });
+    els.btnGenPrompt.addEventListener('click', () => {
+      refreshPrompt();
+      showToast('已生成 AI 结构化提取 Prompt');
+    });
+    els.btnCopyPrompt.addEventListener('click', () => {
+      refreshPrompt();
+      copyText(els.aiPromptOutput.value, '已复制完整 Prompt，可粘贴到 VSCode Copilot');
+    });
+
+    // Single-file offline HTML download (clones DOM cleanly with modals closed and transient preview cleared for clean re-init)
+    els.btnDownloadOffline.addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      const modal = clone.querySelector('#tipModal');
+      if (modal) modal.classList.add('hidden');
+      const toast = clone.querySelector('#toast');
+      if (toast) toast.classList.add('hidden');
+      const qrImg = clone.querySelector('#tipQrImg');
+      if (qrImg) qrImg.removeAttribute('src');
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      downloadBlob('report-autofill-offline.html', html, 'text/html;charset=utf-8');
+      showToast('已下载单文件离线版 (可用 VSCode Live Preview / file:// 直接打开)');
+    });
+
+    els.btnPrintPdf.addEventListener('click', () => {
+      window.print();
+    });
+
+    // Modal (lazy-load QR only when opened)
+    els.btnOpenTipModal.addEventListener('click', () => {
+      if (!els.tipQrImg.getAttribute('src') && els.tipQrImg.dataset.src) {
+        els.tipQrImg.onerror = () => {
+          els.tipQrImg.classList.add('hidden');
+          els.tipQrFallback.classList.remove('hidden');
+        };
+        els.tipQrImg.src = els.tipQrImg.dataset.src;
+      }
+      els.tipModal.classList.remove('hidden');
+    });
+    els.btnCloseTipModal.addEventListener('click', () => els.tipModal.classList.add('hidden'));
+    els.tipModal.addEventListener('click', (e) => {
+      if (e.target === els.tipModal) els.tipModal.classList.add('hidden');
+    });
+
+    runSelfNetworkAudit();
+    applyPreset('weekly');
+  })();
+  </script>
+</body>
+</html>

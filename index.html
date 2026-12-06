@@ -189,17 +189,21 @@
     .micro-item strong { font-size: 14px; color: var(--ink-1); }
     .micro-item p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
     .upcoming-strip {
-      margin-top: 18px; background: #FAFBFD; border: 1px dashed #CBD5E1; border-radius: 14px; padding: 18px 22px;
+      margin-top: 18px; background: #FAFBFD; border: 1px solid #A7F3D0; border-radius: 14px; padding: 18px 22px;
     }
     .upcoming-strip h3 { margin: 0 0 10px; font-size: 15px; color: var(--ink-1); }
     .upcoming-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .upcoming-item {
       background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px;
-      display: flex; flex-direction: column; gap: 6px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
+    .upcoming-item-body { display: flex; flex-direction: column; gap: 6px; }
     .upcoming-badge {
       display: inline-block; width: fit-content; font-size: 11px; font-weight: 700;
       padding: 2px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E;
+    }
+    .upcoming-badge.live {
+      background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0;
     }
     .upcoming-item strong { font-size: 13.5px; color: var(--ink-1); }
     .upcoming-item p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
@@ -229,7 +233,7 @@
         <h1>打造零上传高颜值效率工具，<br/>也为企业交付可落地的 AI 自动化系统</h1>
         <p>专注 <strong>Local-First 纯本地前端工具</strong>、<strong>Three.js 3D 产品在线定制器</strong> 与 <strong>n8n / Dify / Python 企业级自动化工作流</strong>。全部开源可查源码（MIT License）——每个项目均可直接点击在线 Demo 验证交付质感。</p>
         <div class="hero-cta">
-          <a href="#products" class="btn btn-dark">体验全部 5 款在线作品</a>
+          <a href="#products" class="btn btn-dark">体验全部 8 款开源作品</a>
           <a href="#services" class="btn btn-outline">查看 ¥50–¥299 极速微单与 B 端报价</a>
         </div>
       </div>
@@ -238,7 +242,7 @@
         <div class="stat-row">
           <div class="stat-box"><strong>Network = 0</strong><span>离线工具零上传 · MIT 可审计</span></div>
           <div class="stat-box"><strong>24–48h</strong><span>极速微单脚本 / Demo 交付</span></div>
-          <div class="stat-box"><strong>5 款</strong><span>公网可点开实测在线作品</span></div>
+          <div class="stat-box"><strong>8 款</strong><span>公网可点开实测开源作品</span></div>
           <div class="stat-box"><strong>全栈</strong><span>Python / TS / Three / n8n</span></div>
         </div>
         <div style="font-size:12.5px;color:#64748B;">所有仓库均附 MIT 协议与可读源代码；商业定制交付完整源码、工作流 JSON 与部署文档。</div>
@@ -335,22 +339,37 @@
       </div>
 
       <div class="upcoming-strip">
-        <h3>🧪 即将上线（本期研发交付中的免费开源工具与套件）</h3>
+        <h3>🚀 本期新上线（已通过测试的免费开源工具与套件）</h3>
         <div class="upcoming-grid">
           <div class="upcoming-item">
-            <span class="upcoming-badge">即将上线 · 研发中</span>
-            <strong>report-autofill — 多部门模板报告纯本地填表器</strong>
-            <p>专为企业受限内网（仅浏览器 / VSCode）打造的纯单文件离线 HTML：支持 <code>{{字段}}</code> 模板、CSV/JSON 批量渲染与 Markdown/PDF 导出（预计部署至 <code>/report-autofill/</code>）。</p>
+            <div class="upcoming-item-body">
+              <span class="upcoming-badge live">✅ 已上线 · 免费开源</span>
+              <strong>report-autofill — 多部门模板报告纯本地填表器</strong>
+              <p>专为企业受限内网（仅浏览器 / VSCode）打造的纯单文件离线 HTML（<code>Network = 0</code>）：支持 <code>{{字段}}</code> / <code>[字段]</code> 模板、CSV/JSON/TSV 批量渲染与 Markdown/PDF 导出。</p>
+            </div>
+            <div class="prod-actions">
+              <a class="prod-link" href="https://zidliu11-ops.github.io/report-autofill/" target="_blank" rel="noopener">立即在线使用 ↗</a>
+            </div>
           </div>
           <div class="upcoming-item">
-            <span class="upcoming-badge">即将上线 · 研发中</span>
-            <strong>bonus2026 — 2026 年终奖计税与 N+1 赔偿对比卡</strong>
-            <p>支持年终奖单独计税 vs 合并计税 6 大跳档盲区红警、N+1/2N 与未休年假精算，并一键生成 1080×1440 脱敏账单图（预计部署至 <code>/bonus2026/</code>）。</p>
+            <div class="upcoming-item-body">
+              <span class="upcoming-badge live">✅ 已上线 · 免费开源</span>
+              <strong>bonus2026 — 2026 年终奖计税与 N+1 赔偿对比卡</strong>
+              <p>支持年终奖单独计税 vs 合并计税 6 大跳档盲区红警与最优拆分、N+1/2N 与未休年假精算，并一键生成 1080×1440 脱敏账单图。</p>
+            </div>
+            <div class="prod-actions">
+              <a class="prod-link" href="https://zidliu11-ops.github.io/bonus2026/" target="_blank" rel="noopener">立即在线测算 ↗</a>
+            </div>
           </div>
           <div class="upcoming-item">
-            <span class="upcoming-badge">即将上线 · 研发中</span>
-            <strong>china-ops-skills — 国产办公 Agent Skills + 5 合 1 n8n 套件</strong>
-            <p>包含 2 个已测 MIT 开源 Agent Skill（电子发票解析 + 飞书/钉钉 Webhook 通知）与 5 套已验证 n8n 工作流（<code>zidongliu11-web/china-ops-skills</code>）。</p>
+            <div class="upcoming-item-body">
+              <span class="upcoming-badge live">✅ 已上线 · 免费开源</span>
+              <strong>china-ops-skills — 国产办公 Agent Skills + 5 合 1 n8n 套件</strong>
+              <p>包含 2 个已测 MIT 开源 Agent Skill（电子发票 XML/OFD 解析 + 飞书/钉钉/企微 Webhook 验签通知），可搭配 5 套已验证 n8n 工作流使用。</p>
+            </div>
+            <div class="prod-actions">
+              <a class="prod-link" href="https://github.com/zidongliu11-web/china-ops-skills" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+            </div>
           </div>
         </div>
       </div>
